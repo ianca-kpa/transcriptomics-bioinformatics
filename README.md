@@ -146,3 +146,4 @@ Current priorities include:
 Module I is based on **Bioinformatics Methods for Transcriptomics**, taught by Dr. Liliana Florea at Johns Hopkins University through Coursera. Module II documents work from **Command Line Tools for Transcriptomics**, as described in its module documentation.
 
 This is an independent learning repository, not an official university or Coursera resource.
+# bioinfojob-radar
