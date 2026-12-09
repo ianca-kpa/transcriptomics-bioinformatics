@@ -1,6 +1,10 @@
+
 # DESeq2 differential expression analysis
 # Comparison: 4 months vs 1 month
 # Annotation: PsiCLASS
+# Model: ~ condition (not adjusted for sex).
+# Uses the exact raw-count matrix exported by script 13b.
+# Run script 13b first. Raw counts themselves are not sex-adjusted.
 
 # Required packages
 packages <- c("DESeq2", "EnhancedVolcano", "ggplot2")
@@ -46,7 +50,7 @@ if (!nzchar(BASEDIR) || !dir.exists(BASEDIR)) {
 
 COUNTS_FILE <- file.path(
     BASEDIR,
-    "results-proj1/DESeq2/Results/raw_counts.1mo_4mo.A.psiclass.csv"
+    "DESeq2_genomewide/sex_adjusted/Results/raw_counts.1mo_4mo.A.psiclass.csv"
 )
 PHENO <- file.path(
     BASEDIR,
@@ -57,7 +61,10 @@ RESULTSDIR <- file.path(OUTDIR, "Results")
 
 # Validate all inputs before creating output directories
 if (!file.exists(COUNTS_FILE)) {
-    stop(paste("Raw-count matrix not found:", COUNTS_FILE))
+    stop(paste(
+        "Shared raw-count matrix not found. Run 13b_run_deseq2_with_sex.R first:",
+        COUNTS_FILE
+    ))
 }
 if (!file.exists(PHENO)) {
     stop(paste("Metadata file not found:", PHENO))
@@ -87,8 +94,8 @@ expected_sample_ids <- c(
     "SRR3734825"
 )
 
-if (nrow(count_data) != 14214L) {
-    stop(paste("Expected 14214 gene records; found", nrow(count_data)))
+if (nrow(count_data) == 0L) {
+    stop("Raw-count matrix contains no gene records")
 }
 if (!is.character(gene_ids) || anyNA(gene_ids) ||
     any(!nzchar(gene_ids)) || anyDuplicated(gene_ids)) {
@@ -140,11 +147,17 @@ sampleInfo <- read.csv(
     check.names = FALSE,
     stringsAsFactors = FALSE
 )
-if (!all(c("sampleID", "condition") %in% names(sampleInfo))) {
-    stop("Metadata must contain sampleID and condition columns")
+if (!all(c("sampleID", "condition", "sex") %in% names(sampleInfo))) {
+    stop("Metadata must contain sampleID, condition and sex columns")
 }
 sampleInfo$sampleID <- as.character(sampleInfo$sampleID)
 sampleInfo$condition <- as.character(sampleInfo$condition)
+sampleInfo$sex <- trimws(tolower(as.character(sampleInfo$sex)))
+sampleInfo$sex[sampleInfo$sex %in% c("f", "female")] <- "F"
+sampleInfo$sex[sampleInfo$sex %in% c("m", "male")] <- "M"
+if (anyNA(sampleInfo$sex) || !all(sampleInfo$sex %in% c("F", "M"))) {
+    stop("Unexpected biological sex values in metadata")
+}
 if (nrow(sampleInfo) != length(expected_sample_ids) ||
     anyNA(sampleInfo$sampleID) || any(!nzchar(sampleInfo$sampleID)) ||
     anyDuplicated(sampleInfo$sampleID)) {
@@ -184,6 +197,15 @@ stopifnot(identical(sampleInfo$sra_accession, mapped_sample_ids))
 stopifnot(identical(sampleInfo$sampleID, original_sample_ids))
 
 sampleInfo$condition <- factor(sampleInfo$condition, levels = c("1mo", "4mo"))
+sampleInfo$sex <- factor(sampleInfo$sex, levels = c("F", "M"))
+sex_distribution <- table(sampleInfo$condition, sampleInfo$sex)
+expected_distribution <- matrix(
+    c(3, 1, 0, 2), nrow = 2,
+    dimnames = list(condition = c("1mo", "4mo"), sex = c("F", "M"))
+)
+if (!identical(as.integer(sex_distribution), as.integer(expected_distribution))) {
+    stop("Unexpected condition/sex distribution. Compare with script 13b metadata")
+}
 rownames(sampleInfo) <- original_sample_ids
 if (!identical(colnames(count_matrix), rownames(sampleInfo))) {
     stop("Metadata could not be aligned exactly to the count-matrix columns")
@@ -197,6 +219,7 @@ sample_records <- paste(
         sampleInfo$sampleID,
         sampleInfo$sra_accession,
         as.character(sampleInfo$condition),
+        as.character(sampleInfo$sex),
         sep = " | "
     ),
     collapse = "\n"
@@ -208,9 +231,11 @@ provenance_lines <- c(
     paste("Metadata MD5:", metadata_md5),
     paste("Number of genes:", nrow(count_matrix)),
     paste("Number of samples:", ncol(count_matrix)),
-    "Samples (matrix identifier | metadata identifier | SRA accession | condition):",
+    "Samples (matrix identifier | metadata identifier | SRA accession | condition | sex):",
     sample_records,
-    "Statistical model: ~ condition",
+    "Raw counts source: script 13b genome-wide PsiCLASS counting",
+    "Statistical model: ~ condition (sex not included)",
+    "Interpretation caution: age and sex are imbalanced; unadjusted age effects may be confounded by sex",
     "Reference group: 1mo",
     'Statistical contrast: c("condition", "4mo", "1mo")',
     paste("Execution date:", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z"))
@@ -350,6 +375,7 @@ summary_lines <- c(
     paste("Genes with p-value <= 0.05:", nrow(res_pval)),
     paste("Genes with padj <= 0.05:", nrow(res_qval)),
     paste("Model: ~ condition (reference: 1mo; contrast: 4mo vs 1mo)"),
+    "Caution: age and biological sex are imbalanced; compare with sex-adjusted analysis",
     paste("Results saved to:", RESULTSDIR)
 )
 writeLines(summary_lines, file.path(OUTDIR, "analysis_summary.txt"))

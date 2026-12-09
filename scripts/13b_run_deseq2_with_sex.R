@@ -4,6 +4,9 @@
 # Comparison: 4 months vs 1 month
 # Adjusted for biological sex
 # Annotation: PsiCLASS (genome-wide)
+# This script creates the shared raw-count matrix also used by script 13.
+# Biological sex and age are imbalanced; adjusting for sex does not remove
+# the limited overlap of the two factors in this dataset.
 # ============================================================
 
 # Required packages
@@ -28,6 +31,9 @@ cat("All required R packages are available!\n")
 
 script_args <- commandArgs(trailingOnly = FALSE)
 file_arg <- sub("^--file=", "", script_args[grepl("^--file=", script_args)])
+if (length(file_arg) != 1L || !nzchar(file_arg)) {
+    stop("Run this script with Rscript so its location can be determined")
+}
 
 SCRIPT_PATH <- normalizePath(file_arg, winslash = "/", mustWork = TRUE)
 SCRIPT_DIR <- dirname(SCRIPT_PATH)
@@ -174,6 +180,12 @@ if (!all(observed_distribution == expected_distribution)) {
 
 cat("\nSample distribution by condition and sex:\n")
 print(observed_distribution)
+
+# Full-rank check for the additive model (no interaction is estimable here).
+design_matrix <- model.matrix(~ sex + condition, data = sampleInfo)
+if (qr(design_matrix)$rank != ncol(design_matrix)) {
+    stop("The ~ sex + condition design matrix is not full rank")
+}
 
 
 # ============================================================
@@ -425,6 +437,8 @@ summary_lines <- c(
     ),
     "Model: ~ sex + condition (sex reference: F; condition reference: 1mo)",
     "Contrast: condition 4mo vs 1mo",
+    "Caution: sex and age are imbalanced (1mo: 3F/0M; 4mo: 1F/2M)",
+    "Shared raw counts: unadjusted script 13 should use this raw-count matrix",
     paste("Results saved to:", RESULTSDIR)
 )
 writeLines(summary_lines, summary_file)
@@ -471,6 +485,8 @@ provenance_lines <- c(
     paste("Design:", paste(deparse(design(dds)), collapse = "")),
     "Contrast: condition 4mo vs 1mo",
     "Counting: mode=Union; singleEnd=TRUE; ignore.strand=TRUE; fragments=FALSE",
+    "Design limitation: no male samples at 1mo; age and sex effects have limited separation",
+    "Raw counts are not sex-adjusted; adjustment enters through the DESeq2 design formula",
     "Samples (in BAM order):",
     capture.output(print(sampleInfo[, required_columns, drop = FALSE])),
     "BAM inputs:",
