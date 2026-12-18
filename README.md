@@ -21,8 +21,8 @@ My notes document the commands I used, problems I encountered, and how I checked
 
 | Module | Topic | Status |
 |---|---|---|
-| [Module I](course_materials/Module_I/README.md) | Genome-wide RNA-seq and a separate regional Final Project | Main genome-wide results verified; corrected sex-adjusted rerun optional |
-| [Module II](course_materials/Module_II/README.md) | Alternative-splicing analysis with rMATS | Initial skipped-exon analysis completed; validation and event review remain |
+| [Module I](course_materials/README_Module_I.md) | Genome-wide RNA-seq and a separate regional Final Project | Main genome-wide results verified; corrected sex-adjusted rerun optional |
+| [Module II](course_materials/README_Module_II.md) | Alternative-splicing analysis with rMATS | Initial skipped-exon analysis completed; validation and event review remain |
 
 ## Module I — RNA-seq and Differential Expression
 
@@ -49,13 +49,13 @@ By gene ID, the two DESeq2 models share 85 significant genes. Cuffdiff2 and the 
 
 Script 13 completed the unadjusted analysis by importing an existing raw-count matrix; it did not recount BAMs. The earlier sex-adjusted results are verified, but their execution environment provenance is incomplete. The corrected script 13b has not been rerun and has not produced results in its planned destination.
 
-Current outputs are under `$BASEDIR/Cuffdiff/` and `$BASEDIR/DESeq2_genomewide/unadjusted/`. The previously verified sex-adjusted results remain under `$BASEDIR/results-proj1/DESeq2/Results/`; the corrected script 13b is prepared for `$BASEDIR/DESeq2_genomewide/sex_adjusted/`. See the [Module I README](course_materials/Module_I/README.md) and [study notes](course_materials/Module_I/notes/) for input paths, workflow details, and provenance.
+Current outputs are under `$BASEDIR/Cuffdiff/` and `$BASEDIR/DESeq2_genomewide/unadjusted/`. The previously verified sex-adjusted results remain under `$BASEDIR/results-proj1/DESeq2/Results/`; the corrected script 13b is prepared for `$BASEDIR/DESeq2_genomewide/sex_adjusted/`. See the [Module I README](course_materials/README_Module_I.md) and [study notes](notes/Modulo_I/) for input paths, workflow details, and provenance.
 
 ### Module I Regional Final Project
 
-A separate [Jupyter notebook](course_materials/Module_I/Final_Project/RNAseq_Module_I_Final_Project.ipynb) analyzes approximately 3.4 Mb of mouse chromosome 7 and contains 142 loci. This regional workflow is distinct from the genome-wide analyses above.
+A separate [Jupyter notebook](course_materials/Final_Project_Module_I/RNAseq_Module_I_Final_Project.ipynb) analyzes approximately 3.4 Mb of mouse chromosome 7 and contains 142 loci. This regional workflow is distinct from the genome-wide analyses above.
 
-The saved differential-expression outputs have not been regenerated with the corrected single-end counting settings; I do not present them as newly validated results. See the [Final Project README](course_materials/Module_I/Final_Project/README.md).
+The saved differential-expression outputs have not been regenerated with the corrected single-end counting settings; I do not present them as newly validated results. See the [Final Project README](course_materials/Final_Project_Module_I/README.md).
 
 ## Module II — Alternative Splicing
 
@@ -72,7 +72,7 @@ The verified junction-count skipped-exon results are:
 
 `IncLevelDifference` is the mean inclusion level in group 1 (1mo) minus group 2 (4mo). These are splicing events, not distinct genes.
 
-This analysis remains exploratory. I still need to validate read layout and read lengths across all six samples and review significant events by gene ID and genomic coordinates. The groups are also unbalanced by sex. Further details are in the [Module II README](course_materials/Module_II/README.md) and [rMATS study note](course_materials/Module_II/notes/01_rmats_alternative_splicing.md).
+This analysis remains exploratory. I still need to validate read layout and read lengths across all six samples and review significant events by gene ID and genomic coordinates. The groups are also unbalanced by sex. Further details are in the [Module II README](course_materials/README_Module_II.md) and [rMATS study note](notes/Modulo_II/01_rmats_alternative_splicing.md).
 
 ## Repository Structure
 
@@ -89,19 +89,26 @@ transcriptomics-bioinformatics/
 │   ├── 18_run_rmats.sh
 │   └── 19_summarize_rmats.sh
 ├── course_materials/
-│   ├── Module_I/
+│   ├── metadata/
+│   │   ├── SraRunTable.csv
+│   │   ├── pheno_1mo_4mo.csv
+│   │   ├── selected_runs.txt
+│   │   └── selected_runs_m2.txt
+│   ├── Final_Project_Module_I/
 │   │   ├── README.md
-│   │   ├── ENVIRONMENT.md
-│   │   ├── metadata/
-│   │   ├── notes/
-│   │   └── Final_Project/
-│   │       ├── README.md
-│   │       ├── RNAseq_Module_I_Final_Project.ipynb
-│   │       └── data_raw/
-│   └── Module_II/
-│       ├── README.md
-│       ├── metadata/
-│       └── notes/
+│   │   ├── RNAseq_Module_I_Final_Project.ipynb
+│   │   └── data_raw/
+│   ├── count_matrices/
+│   │   └── raw_counts.1mo_4mo.psiclass.csv
+│   ├── README_Module_I.md
+│   ├── README_Module_II.md
+│   └── ENVIRONMENT.md
+├── documents/
+│   ├── transcriptomics_M1_commands/
+│   └── transcriptomics_M2_commands/
+├── notes/
+│   ├── Modulo_I/
+│   └── Modulo_II/
 ├── .gitignore
 └── README.md
 ```
@@ -114,9 +121,11 @@ The repository includes a [configuration example](configs/paths.example.sh), whi
 
 Whole-genome sequencing files, STAR indexes, BAM files, and generated analysis outputs are stored outside Git.
 
+Course-provided command references and handouts are kept locally under `documents/`, which is excluded from Git. Workflow scripts use the existing course utilities there rather than keeping duplicate copies under `course_materials/`.
+
 The Module I final-project folder contains the prepared regional teaching dataset and supporting reference files. Redistribution permission for these course-provided files has been confirmed.
 
-See [Environment and execution](course_materials/Module_I/ENVIRONMENT.md) for software dependencies and environment information. The scripts organize and document workflows, but the available provenance does not establish fully reproducible end-to-end execution for every analysis.
+See [Environment and execution](course_materials/ENVIRONMENT.md) for software dependencies and environment information. The scripts organize and document workflows, but the available provenance does not establish fully reproducible end-to-end execution for every analysis.
 
 ## Tools and Technologies
 

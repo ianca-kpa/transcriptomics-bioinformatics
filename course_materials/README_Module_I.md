@@ -71,7 +71,7 @@ I report the current verified Cuffdiff2 and unadjusted DESeq2 results, alongside
 
 The current Cuffdiff2 results also contain **207 significant isoforms**. The unadjusted DESeq2 result table has **1,313 genes with `pvalue <= 0.05`** and 249 with `padj <= 0.05`.
 
-By gene ID, the two DESeq2 models share **85 significant genes**. Cuffdiff2 and the previously executed sex-adjusted DESeq2 share **76 significant genes**. These are exploratory method comparisons, not evidence of biological validity; I do not infer a sex effect from changes in statistical significance. The full comparisons and their limitations are documented in [Note 04](notes/04_sex_adjusted_deseq2_and_method_comparison.md).
+By gene ID, the two DESeq2 models share **85 significant genes**. Cuffdiff2 and the previously executed sex-adjusted DESeq2 share **76 significant genes**. These are exploratory method comparisons, not evidence of biological validity; I do not infer a sex effect from changes in statistical significance. The full comparisons and their limitations are documented in [Note 04](../notes/Modulo_I/04_sex_adjusted_deseq2_and_method_comparison.md).
 
 The previously executed adjusted results remain under `$BASEDIR/results-proj1/DESeq2/Results/`; their environment provenance is incomplete. The corrected script 13b has not been rerun and has not produced results in its planned destination.
 
@@ -84,25 +84,11 @@ The previously executed adjusted results remain under `$BASEDIR/results-proj1/DE
 | Previously executed DESeq2 sex-adjusted | Previously verified results and execution log | `$BASEDIR/results-proj1/DESeq2/Results/` |
 | Corrected script 13b | Genome-wide BAMs, PsiCLASS GTF, and validated sex metadata | Planned destination: `$BASEDIR/DESeq2_genomewide/sex_adjusted/`; not rerun or created |
 
-The corrected script 13b will count reads with `summarizeOverlaps()` before fitting the sex-adjusted model; the count matrix itself is not statistically adjusted for sex. The script creates its output directory and refuses to use an existing destination, so I will not create that directory in advance. For explanations of `baseMean`, log2 fold change, p-values, and FDR filtering, see [Note 02](notes/02_cuffdiff2_differential_expression.md) and [Note 03](notes/03_deseq2_differential_expression.md).
+The corrected script 13b will count reads with `summarizeOverlaps()` before fitting the sex-adjusted model; the count matrix itself is not statistically adjusted for sex. The script creates its output directory and refuses to use an existing destination, so I will not create that directory in advance. For explanations of `baseMean`, log2 fold change, p-values, and FDR filtering, see [Note 02](../notes/Modulo_I/02_cuffdiff2_differential_expression.md) and [Note 03](../notes/Modulo_I/03_deseq2_differential_expression.md).
 
-## Module Structure
+## Repository Organization
 
-```text
-course_materials/Module_I/
-├── README.md               # This module overview
-├── ENVIRONMENT.md          # Local environment and dependency notes
-├── docs/                   # Course reference files and utilities
-├── metadata/               # SRA and sample metadata
-├── notes/                  # Study notes
-├── Final_Project/          # Regional chromosome 7 notebook project
-└── raw_counts.*.csv        # Selected count exports
-
-scripts/                    # Numbered repository-level analysis scripts
-configs/                    # Local path configuration and example
-```
-
-Large datasets, indexes, BAMs, and generated analysis results are stored locally rather than committed to GitHub. The numbered workflows in `scripts/` load machine-specific paths from `configs/paths.sh` and must be adapted on another machine. Script 01 extracts accessions from the Module I SRA table; script 02 defaults to its six-sample list; script 03 defaults to the Module II list and must be given the Module I list for conversion. A Module I six-sample batch-alignment script is still needed; see [the data preparation and STAR note](notes/01_rnaseq_data_preparation_and_star_alignment.md).
+Shared SRA and sample metadata are in [`metadata/`](metadata/); the Module I run list is `metadata/selected_runs.txt`. The regional project notebook and its teaching inputs are in [`Final_Project_Module_I/`](Final_Project_Module_I/). Course-provided utilities such as `add-strand` and `add_gn_name` remain in the local `documents/transcriptomics_M1_commands/` folder rather than being duplicated here. Large generated analysis outputs are stored locally rather than committed to GitHub. The numbered workflows in [`../scripts/`](../scripts/) load machine-specific paths from [`../configs/paths.sh`](../configs/paths.sh) and must be adapted on another machine. Script 01 extracts accessions from the shared SRA table; script 02 defaults to the Module I six-sample list; script 03 defaults to the Module II list and must be given the Module I list for conversion. A Module I six-sample batch-alignment script is still needed; see [the data preparation and STAR note](../notes/Modulo_I/01_rnaseq_data_preparation_and_star_alignment.md).
 
 ### Main Scripts
 
@@ -135,15 +121,15 @@ contains 142 loci. This regional teaching workflow is separate from the
 genome-wide analyses above. Its saved differential-expression outputs have not
 been regenerated with the corrected single-end counting settings.
 
-- [Final Project README](Final_Project/README.md)
-- [Final Project analysis notebook](Final_Project/RNAseq_Module_I_Final_Project.ipynb)
+- [Final Project README](Final_Project_Module_I/README.md)
+- [Final Project analysis notebook](Final_Project_Module_I/RNAseq_Module_I_Final_Project.ipynb)
 
 ## Study Notes
 
-- [RNA-seq Data Preparation and STAR Alignment](notes/01_rnaseq_data_preparation_and_star_alignment.md)
-- [Cuffdiff2 Differential Expression](notes/02_cuffdiff2_differential_expression.md)
-- [DESeq2 Differential Expression](notes/03_deseq2_differential_expression.md)
-- [Sex-adjusted DESeq2 and Method Comparison](notes/04_sex_adjusted_deseq2_and_method_comparison.md)
+- [RNA-seq Data Preparation and STAR Alignment](../notes/Modulo_I/01_rnaseq_data_preparation_and_star_alignment.md)
+- [Cuffdiff2 Differential Expression](../notes/Modulo_I/02_cuffdiff2_differential_expression.md)
+- [DESeq2 Differential Expression](../notes/Modulo_I/03_deseq2_differential_expression.md)
+- [Sex-adjusted DESeq2 and Method Comparison](../notes/Modulo_I/04_sex_adjusted_deseq2_and_method_comparison.md)
 
 The notes record commands, decisions, errors, and explanations from the exercises. See Note 04 for the gene-level comparisons and their scientific limitations.
 
@@ -164,4 +150,4 @@ This repository is based on [Bioinformatics Methods for Transcriptomics](https:/
 
 ## Back to the Repository
 
-[Main repository README](../../README.md)
+[Main repository README](../README.md)

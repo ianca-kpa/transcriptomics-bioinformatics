@@ -10,21 +10,12 @@
 /aulas/
 /notes/
 
-# Local course materials
-/Module_II/docs/Transcriptomics-Mod2-Intro.pdf
-/Module_I/docs/
-
-# Generated project results
-/Module_I/Final_Project/results-proj1/
-
 # Local editor configuration
 /.vscode/
 
 # External data and reference symlinks
 /data
 /reference
-/Module_I/Final_Project/results-proj1
-
 # Local machine-specific configuration
 /configs/paths.sh
 
@@ -38,18 +29,15 @@
 *.cram
 *.crai
 
-# Allow educational FASTQ datasets in the reorganized course folder
-!/course_materials/Module_I/Final_Project/data_raw/*.fastq.gz
+# Allow educational FASTQ datasets in the course project folder
+!/course_materials/Final_Project_Module_I/data_raw/*.fastq.gz
 
 # Ignore generated results
-/course_materials/Module_I/Final_Project/results-proj1/
-
-# Course helper programs and supplementary materials
-/course_materials/Module_I/docs/
-/course_materials/Module_II/docs/
+/course_materials/Final_Project_Module_I/results-proj1/
 
 # Local analysis results (directory or symbolic link)
-/course_materials/Module_I/Final_Project/results-proj1
+/course_materials/Final_Project_Module_I/results-proj1
+/course_materials/local_state/
 
 # Temporary validation script
 /scripts/psiclass_test

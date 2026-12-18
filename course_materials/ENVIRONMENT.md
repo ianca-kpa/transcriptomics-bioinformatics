@@ -26,8 +26,8 @@ The notebook expects PsiCLASS in a Conda environment named `psiclass`
 and Rscript in an environment named `transcriptomics`.
 
 Some tools may be installed outside Conda. Course utilities such as
-`add_gn_name` are referenced in the local `course_materials/Module_I/docs/` directory
-and must be obtained from the course resources.
+`add_gn_name` are kept in the local `documents/transcriptomics_M1_commands/`
+directory and must be obtained from the course resources.
 
 The Module II rMATS script expects `rmats.py` to be available on `PATH`.
 Record the rMATS version and the environment used for each run alongside
@@ -39,10 +39,10 @@ Run these commands on the machine used for the analysis, from the
 repository root:
 
 ```bash
-mkdir -p course_materials/Module_I/environment
+mkdir -p course_materials/environment
 
-conda env export -n transcriptomics --no-builds > course_materials/Module_I/environment/transcriptomics.yml
-conda env export -n psiclass --no-builds > course_materials/Module_I/environment/psiclass.yml
+conda env export -n transcriptomics --no-builds > course_materials/environment/transcriptomics.yml
+conda env export -n psiclass --no-builds > course_materials/environment/psiclass.yml
 
-STAR --version > course_materials/Module_I/environment/STAR-version.txt
-samtools --version > course_materials/Module_I/environment/SAMtools-version.txt
+STAR --version > course_materials/environment/STAR-version.txt
+samtools --version > course_materials/environment/SAMtools-version.txt

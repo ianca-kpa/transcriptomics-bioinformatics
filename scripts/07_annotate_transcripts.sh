@@ -16,7 +16,7 @@ OUTDIR="${WORKDIR}/WithGeneNames"
 ANNOT="$REFERENCE_GTF"
 
 ADDGENENAME="$(command -v add-genename || true)"
-ADDSTRAND="${PROJECT_DIR}/course_materials/Module_I/docs/add-strand"
+ADDSTRAND="${PROJECT_DIR}/documents/transcriptomics_M1_commands/add-strand"
 
 # Verify required tools and files
 if [[ -z "$ADDGENENAME" ]]; then

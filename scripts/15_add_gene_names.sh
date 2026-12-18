@@ -7,7 +7,7 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 source "${PROJECT_DIR}/configs/paths.sh"
 
-CMDDIR="${PROJECT_DIR}/course_materials/Module_I/docs"
+CMDDIR="${PROJECT_DIR}/documents/transcriptomics_M1_commands"
 
 P_ANNOT="${PSICLASS_DIR}/WithGeneNames/psiclass_vote.withStrand.gtf"
 

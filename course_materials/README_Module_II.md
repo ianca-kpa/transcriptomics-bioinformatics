@@ -45,10 +45,10 @@ The significant event table is exported to `SE.MATS.JC.significant_FDR0.05_dPSI0
 
 ## Repository Organization
 
-- `metadata/`: Sample information and selected run IDs
-- `notes/`: Study notes and analysis explanations
-- `docs/`: Local course reference materials
-- `../scripts/`: Analysis scripts shared across modules
+- Shared sample metadata and the Module II run list are in [`metadata/`](metadata/).
+- The Module II course handout is kept in the local `documents/transcriptomics_M2_commands/` folder.
+- Study notes are in [`../notes/Modulo_II/`](../notes/Modulo_II/).
+- Analysis scripts shared across modules are in [`../scripts/`](../scripts/).
 
 ## Data Storage
 
@@ -56,8 +56,8 @@ Raw sequencing data, reference genomes, STAR indexes,
 BAM files and generated results are stored outside
 the Git repository.
 
-Local paths are configured in `../configs/paths.sh`.
-See `../configs/paths.example.sh` for an example.
+Local paths are configured in [`../configs/paths.sh`](../configs/paths.sh).
+See [`../configs/paths.example.sh`](../configs/paths.example.sh) for an example.
 
 ## Limitations
 
@@ -69,6 +69,6 @@ In progress. Initial rMATS analysis completed; downstream event and gene-level r
 
 ## Study Notes
 
-- [Alternative splicing with rMATS](notes/01_rmats_alternative_splicing.md)
+- [Alternative splicing with rMATS](../notes/Modulo_II/01_rmats_alternative_splicing.md)
 
 The note documents the checked event counts, current rMATS settings, and read-layout checks that remain before rerunning the analysis.
