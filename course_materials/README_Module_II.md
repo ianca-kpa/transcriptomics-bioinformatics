@@ -20,7 +20,7 @@ The Module II STAR batch uses all nine runs across the three conditions. The ini
 
 The 1-month and 4-month groups are not balanced by biological sex. Three 1-month samples are female, while the 4-month group contains one female and two males.
 
-## Analysis Workflow
+## Workflow Topics
 
 1. RNA-seq data preparation and STAR alignment
 2. BAM integrity and read-characteristic validation
@@ -29,6 +29,8 @@ The 1-month and 4-month groups are not balanced by biological sex. Three 1-month
 5. Intron-level analysis with MntJULiP
 6. Intron retention analysis with IRFinder
 7. Visualization using IGV and Jutils
+
+These are course topics and planned workflow stages, not a claim that every tool has produced a validated result in this repository. The results currently documented below are from the initial rMATS skipped-exon analysis.
 
 ### Initial rMATS Results
 
@@ -47,7 +49,6 @@ The significant event table is exported to `SE.MATS.JC.significant_FDR0.05_dPSI0
 
 - Shared sample metadata and the Module II run list are in [`metadata/`](metadata/).
 - The Module II course handout is kept in the local `documents/transcriptomics_M2_commands/` folder.
-- Study notes are in [`../notes/Modulo_II/`](../notes/Modulo_II/).
 - Analysis scripts shared across modules are in [`../scripts/`](../scripts/).
 
 ## Data Storage
@@ -66,9 +67,3 @@ The rMATS analysis is exploratory. Sequencing layout, read lengths, sex imbalanc
 ## Status
 
 In progress. Initial rMATS analysis completed; downstream event and gene-level review remains to be performed.
-
-## Study Notes
-
-- [Alternative splicing with rMATS](../notes/Modulo_II/01_rmats_alternative_splicing.md)
-
-The note documents the checked event counts, current rMATS settings, and read-layout checks that remain before rerunning the analysis.
