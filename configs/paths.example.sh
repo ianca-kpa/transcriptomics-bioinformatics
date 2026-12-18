@@ -16,7 +16,8 @@ PSICLASS_M2_DIR="${BASEDIR}/PsiCLASS_Module_II"
 # Cuffdiff outputs
 CUFFDIFF_DIR="${BASEDIR}/Cuffdiff"
 
-# Reference annotation
+# Reference genome and annotation files
+REFERENCE_FASTA="${BASEDIR}/reference/genome/GRCm39.primary_assembly.genome.fa"
 REFERENCE_DIR="${BASEDIR}/reference/annotation"
 REFERENCE_GTF="${REFERENCE_DIR}/gencode.vM30.annotation.gtf"
 
