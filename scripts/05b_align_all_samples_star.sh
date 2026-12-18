@@ -9,7 +9,7 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 source "${PROJECT_DIR}/configs/paths.sh"
 
-RUNS_FILE="${PROJECT_DIR}/course_materials/Module_II/metadata/selected_runs_m2.txt"
+RUNS_FILE="${PROJECT_DIR}/course_materials/metadata/selected_runs_m2.txt"
 FASTQ_DIR="${BASEDIR}/FASTQ"
 
 # Check tools and inputs

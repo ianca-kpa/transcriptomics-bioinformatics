@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 # Module I sample metadata
-METADATA_DIR="$PROJECT_DIR/course_materials/Module_I/metadata"
+METADATA_DIR="$PROJECT_DIR/course_materials/metadata"
 INPUT_FILE="$METADATA_DIR/SraRunTable.csv"
 OUTPUT_FILE="$METADATA_DIR/run_id.txt"
 

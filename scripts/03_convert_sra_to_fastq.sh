@@ -12,7 +12,7 @@ source "${PROJECT_DIR}/configs/paths.sh"
 SRA_DIR="${BASEDIR}/SRA"
 FASTQ_DIR="${BASEDIR}/FASTQ"
 # Override SRA_RUNS_FILE to convert a different module's run list.
-RUNS_FILE="${SRA_RUNS_FILE:-${PROJECT_DIR}/course_materials/Module_II/metadata/selected_runs_m2.txt}"
+RUNS_FILE="${SRA_RUNS_FILE:-${PROJECT_DIR}/course_materials/metadata/selected_runs_m2.txt}"
 if [[ "$RUNS_FILE" != /* ]]; then
     RUNS_FILE="${PROJECT_DIR}/${RUNS_FILE}"
 fi

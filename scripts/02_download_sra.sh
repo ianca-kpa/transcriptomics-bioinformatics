@@ -9,7 +9,7 @@ source "${PROJECT_DIR}/configs/paths.sh"
 
 SRA_DIR="${BASEDIR}/SRA"
 # Override SRA_RUNS_FILE to download a different module's run list.
-RUNS_FILE="${SRA_RUNS_FILE:-${PROJECT_DIR}/course_materials/Module_I/metadata/selected_runs.txt}"
+RUNS_FILE="${SRA_RUNS_FILE:-${PROJECT_DIR}/course_materials/metadata/selected_runs.txt}"
 if [[ "$RUNS_FILE" != /* ]]; then
     RUNS_FILE="${PROJECT_DIR}/${RUNS_FILE}"
 fi

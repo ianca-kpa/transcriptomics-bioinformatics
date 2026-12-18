@@ -43,7 +43,7 @@ ALNDIR="$STAR_BAM_DIR"
 # Sample list.
 # Default: Module I (6 samples).
 # Can be overridden using PSICLASS_RUNS_FILE.
-RUNS_FILE="${PSICLASS_RUNS_FILE:-${PROJECT_DIR}/course_materials/Module_I/metadata/selected_runs.txt}"
+RUNS_FILE="${PSICLASS_RUNS_FILE:-${PROJECT_DIR}/course_materials/metadata/selected_runs.txt}"
 
 # PsiCLASS output directory.
 # Default: Module I output directory.
