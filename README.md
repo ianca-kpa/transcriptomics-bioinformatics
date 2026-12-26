@@ -59,7 +59,7 @@ The saved differential-expression outputs have not been regenerated with the cor
 
 ## Module II — Alternative Splicing
 
-Module II uses rMATS to explore alternative splicing in the same mouse hippocampus dataset. The Module II STAR workflow covers nine runs across 1-, 2-, and 4-month groups; the current rMATS comparison uses the six 1mo and 4mo samples.
+Module II uses rMATS to explore alternative splicing in the same mouse hippocampus dataset. The Module II STAR workflow covers nine runs across 1-, 2-, and 4-month groups; the current rMATS comparison uses the six 1mo and 4mo samples. An additional IRFinder workflow is implemented in scripts 26–29, but it has not been validated: reference construction is blocked by available memory, so quantification and downstream analyses have not been tested.
 
 The verified junction-count skipped-exon results are:
 
@@ -72,7 +72,7 @@ The verified junction-count skipped-exon results are:
 
 `IncLevelDifference` is the mean inclusion level in group 1 (1mo) minus group 2 (4mo). These are splicing events, not distinct genes.
 
-This analysis remains exploratory. I still need to validate read layout and read lengths across all six samples and review significant events by gene ID and genomic coordinates. The groups are also unbalanced by sex. Further details are in the [Module II README](course_materials/README_Module_II.md).
+This analysis remains exploratory. I still need to validate read layout and read lengths across all six samples and review significant events by gene ID and genomic coordinates. The groups are also unbalanced by sex. The IRFinder scripts and their validation status are documented in the [Module II README](course_materials/README_Module_II.md).
 
 ## Repository Structure
 
@@ -87,7 +87,11 @@ transcriptomics-bioinformatics/
 │   ├── ...
 │   ├── 17a_check_read_lengths.sh
 │   ├── 18_run_rmats.sh
-│   └── 19_summarize_rmats.sh
+│   ├── 19_summarize_rmats.sh
+│   ├── 26_build_irfinder_reference.sh
+│   ├── 27_run_irfinder_quantification.sh
+│   ├── 28_irfinder_diff.R
+│   └── 29_irfinder_visualization.R
 ├── course_materials/
 │   ├── metadata/
 │   │   ├── SraRunTable.csv
