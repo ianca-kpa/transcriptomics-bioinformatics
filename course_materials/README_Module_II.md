@@ -28,7 +28,7 @@ The 1-month and 4-month groups are not balanced by biological sex. Three 1-month
 4. Event-level alternative splicing analysis with rMATS
 5. Intron-level analysis with MntJULiP
 6. Intron retention analysis with IRFinder
-7. Visualization using IGV and Jutils
+7. Final visualization topics using IGV and Jutils
 
 These are course topics and planned workflow stages, not a claim that every tool has produced a validated result in this repository. The results currently documented below are from the initial rMATS skipped-exon analysis.
 
@@ -43,7 +43,24 @@ The junction-count skipped-exon analysis (`SE.MATS.JC.txt`) reported 20,588 even
 
 Here, `IncLevelDifference` is the mean inclusion level in group 1 minus the mean inclusion level in group 2. These are alternative splicing events, not counts of distinct genes.
 
-The significant event table is exported to `SE.MATS.JC.significant_FDR0.05_dPSI0.05.tsv` by `scripts/19_summarize_rmats.sh`.
+The significant event table is exported to `SE.MATS.JC.significant_FDR0.05_dPSI0.05.tsv` by [`19_summarize_rmats.sh`](../scripts/19_summarize_rmats.sh).
+
+### IGV Sashimi View
+
+The [IGV screenshot](sashimi-plot.jpg) shows sample-level alignments and splice-junction arcs across the `Mbp` region on chromosome 18 (GRCm39), for the six samples in the initial 1-month versus 4-month comparison. It is an illustrative visualization for inspecting alignments; it is not a differential-splicing result, and it does not validate the IRFinder workflow.
+
+### Final IGV and Jutils Scripts
+
+These scripts document the final visualization topics in the Module II course workflow. The Jutils scripts are prepared but have not been tested against the analysis inputs; no Jutils plots or comparisons are presented as verified results.
+
+| Script | Function | Status |
+|---|---|---|
+| [30_prepare_igv_sashimi.sh](../scripts/30_prepare_igv_sashimi.sh) | Prepare region-specific BAMs and annotation for an IGV sashimi view | Prepared; the script has not been validated |
+| [31_jutils_convert.sh](../scripts/31_jutils_convert.sh) | Convert rMATS and optional MntJULiP results to Jutils TSVs | Prepared, not tested |
+| [32_jutils_heatmaps.sh](../scripts/32_jutils_heatmaps.sh) | Generate filtered heatmaps for rMATS and MntJULiP results | Prepared, not tested |
+| [33_jutils_unsupervised_heatmap.sh](../scripts/33_jutils_unsupervised_heatmap.sh) | Generate unsupervised heatmaps of top-variable events | Prepared, not tested |
+| [34_jutils_pca.sh](../scripts/34_jutils_pca.sh) | Generate PCA plots from rMATS and MntJULiP results | Prepared, not tested |
+| [35_jutils_venn.sh](../scripts/35_jutils_venn.sh) | Compare rMATS JC/JCEC events with MntJULiP DSR results | Prepared, not tested |
 
 ### IRFinder Workflow Status
 
@@ -51,10 +68,10 @@ The IRFinder scripts are retained in the repository to document the implemented 
 
 | Script | Function | Status |
 |---|---|---|
-| `scripts/26_build_irfinder_reference.sh` | Build the IRFinder reference | Blocked by available memory |
-| `scripts/27_run_irfinder_quantification.sh` | Quantify intron retention from BAM files | Waiting for the reference |
-| `scripts/28_irfinder_diff.R` | Differential intron-retention analysis with DESeq2 | Prepared, not tested |
-| `scripts/29_irfinder_visualization.R` | Generate deltaIR and volcano plots | Prepared, not tested |
+| [26_build_irfinder_reference.sh](../scripts/26_build_irfinder_reference.sh) | Build the IRFinder reference | Blocked by available memory |
+| [27_run_irfinder_quantification.sh](../scripts/27_run_irfinder_quantification.sh) | Quantify intron retention from BAM files | Waiting for the reference |
+| [28_irfinder_diff.R](../scripts/28_irfinder_diff.R) | Differential intron-retention analysis with DESeq2 | Prepared, not tested |
+| [29_irfinder_visualization.R](../scripts/29_irfinder_visualization.R) | Generate deltaIR and volcano plots | Prepared, not tested |
 
 ## Repository Organization
 
@@ -77,4 +94,4 @@ The rMATS analysis is exploratory. Sequencing layout, read lengths, sex imbalanc
 
 ## Status
 
-In progress. Initial rMATS analysis completed; downstream event and gene-level review remains to be performed. IRFinder reference construction is blocked by available memory, and the remaining IRFinder steps have not been tested.
+The documented course workflow reaches the final IGV/Jutils visualization topics. The analysis itself remains in progress: initial rMATS results and an illustrative IGV view are available, but downstream event and gene-level review remains, Jutils scripts are untested, and IRFinder reference construction is blocked by available memory.

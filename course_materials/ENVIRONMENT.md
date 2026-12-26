@@ -21,6 +21,9 @@ running the workflow on another machine.
 | SummarizedExperiment, txdbmaker | Count objects and transcript databases |
 | EnhancedVolcano, ggplot2 | Figures in the whole-genome scripts |
 | rMATS (`rmats.py`) | Event-level alternative splicing analysis in Module II |
+| IRFinder | Intron-retention workflow in Module II; not validated |
+| IGV | Manual inspection of alignments and sashimi views |
+| Jutils | Module II heatmaps, PCA, and Venn diagrams; scripts are prepared but not tested |
 
 The notebook expects PsiCLASS in a Conda environment named `psiclass`
 and Rscript in an environment named `transcriptomics`.
@@ -32,6 +35,11 @@ directory and must be obtained from the course resources.
 The Module II rMATS script expects `rmats.py` to be available on `PATH`.
 Record the rMATS version and the environment used for each run alongside
 the results; the script and the local path configuration do not pin software versions.
+
+The Jutils scripts expect an external `jutils.py` installation and local
+result files; configure `JUTILS_PY` and the input paths before use. The IGV
+and Jutils visualization scripts are not evidence that the underlying
+analyses have been validated.
 
 ## Record the analysis environment
 
