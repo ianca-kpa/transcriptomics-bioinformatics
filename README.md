@@ -147,7 +147,7 @@ See [Environment and execution](course_materials/ENVIRONMENT.md) for software de
 
 **RNA-seq processing:** SRA Toolkit, STAR, SAMtools, PsiCLASS.
 
-**Statistical and event-level analysis:** Cuffdiff2, DESeq2, rMATS, MntJULiP, and IRFinder (IRFinder workflow unvalidated); statistical testing and multiple-testing correction.
+**Reported statistical and event-level results:** Cuffdiff2 and DESeq2 in Module I; initial skipped-exon results from rMATS in Module II. MntJULiP and IRFinder are documented workflow topics, but no validated results for them are reported here; the IRFinder reference build is blocked by available memory.
 
 **Visualization and workflow documentation:** PCA, volcano plots, IGV sashimi views, Jutils heatmaps/Venn diagrams (scripts prepared, not tested), differential-expression tables, alternative-splicing summaries, and documented workflow checks.
 
