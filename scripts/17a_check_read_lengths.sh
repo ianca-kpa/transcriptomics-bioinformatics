@@ -3,36 +3,28 @@
 set -euo pipefail
 
 # ============================================================
-# Module II — Validate RNA-seq reads before running rMATS
+# Module II - Validate RNA-seq alignments before rMATS
 #
 # Checks:
-#   1. Read length distribution
-#   2. Single-end or paired-end alignment flags
-#   3. Basic BAM integrity
+#   1. BAM integrity
+#   2. Read length distribution
+#   3. Single-end or paired-end alignment flags
 #
 # Available modes:
-#   one_sample  : first N alignments from one sample
-#   six_samples : first N alignments from each sample
-#   full_file   : all alignments from one sample
-#
-# Activate only ONE mode.
+#   one_sample      : first N alignments from one sample
+#   six_samples     : first N alignments from all six samples
+#   full_file       : all alignments from one sample
+#   all_samples_full: all alignments from all six samples
 # ============================================================
-
 
 # ------------------------------------------------------------
 # 1. Analysis settings
 # ------------------------------------------------------------
 
-MODE="one_sample"
-# MODE="one_sample"
-# MODE="full_file"
+MODE="all_samples_full"
 
-# Sample used in one_sample and full_file modes
 SAMPLE_ID="SRR3734796"
-
-# Number of alignments inspected in limited modes
 MAX_READS=10000
-
 
 # ------------------------------------------------------------
 # 2. Load project configuration
@@ -43,32 +35,25 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 source "${PROJECT_DIR}/configs/paths.sh"
 
-# Use the system SAMtools.
-# This avoids older versions installed in some Conda environments.
 SAMTOOLS="/usr/bin/samtools"
 
-
 # ------------------------------------------------------------
-# 3. Check dependencies and parameters
+# 3. Validate dependencies
 # ------------------------------------------------------------
 
-if [[ ! -x "$SAMTOOLS" ]]; then
+[[ -x "$SAMTOOLS" ]] || {
     echo "ERROR: SAMtools not found: $SAMTOOLS" >&2
     exit 1
-fi
+}
 
-if ! [[ "$MAX_READS" =~ ^[1-9][0-9]*$ ]]; then
+[[ "$MAX_READS" =~ ^[1-9][0-9]*$ ]] || {
     echo "ERROR: MAX_READS must be a positive integer." >&2
     exit 1
-fi
-
+}
 
 # ------------------------------------------------------------
-# 4. Define experimental samples
+# 4. Define samples
 # ------------------------------------------------------------
-
-# Month 1: three biological replicates
-# Month 4: three biological replicates
 
 SAMPLE_IDS=(
     SRR3734796
@@ -79,66 +64,43 @@ SAMPLE_IDS=(
     SRR3734825
 )
 
-
 # ------------------------------------------------------------
-# 5. Function to validate BAM files
+# 5. Validate a BAM file
 # ------------------------------------------------------------
 
 check_bam() {
     local id="$1"
     local limit="$2"
 
-    # limit = 0 means inspect the entire BAM.
     local bam="${STAR_BAM_DIR}/${id}_Aligned.sortedByCoord.out.bam"
     local -a statuses
 
-    # Check that the BAM exists and is not empty.
-    if [[ ! -s "$bam" ]]; then
-        echo "ERROR: Missing or empty BAM: $bam" >&2
+    [[ -s "$bam" ]] || {
+        echo "ERROR: Missing BAM: $bam" >&2
         return 1
-    fi
+    }
 
-    # Check BAM header and EOF marker.
-    if ! "$SAMTOOLS" quickcheck -v "$bam"; then
-        echo "ERROR: BAM failed quickcheck: $bam" >&2
+    "$SAMTOOLS" quickcheck -v "$bam" || {
+        echo "ERROR: BAM integrity check failed: $bam" >&2
         return 1
-    fi
+    }
 
     echo
     echo "========================================"
     echo "Sample: $id"
 
     if (( limit == 0 )); then
-        echo "Scope: entire BAM"
+        echo "Scope: complete BAM"
     else
         echo "Scope: first $limit primary mapped alignments"
     fi
 
+    echo "BAM integrity: OK"
     echo "========================================"
 
-    # --------------------------------------------------------
-    # 5.1. Extract primary mapped alignments
-    # --------------------------------------------------------
-
-    # samtools view -F 2308 excludes:
-    #
-    #   4    = unmapped reads
-    #   256  = secondary alignments
-    #   2048 = supplementary alignments
-    #
-    # SAM columns:
-    #   $2  = SAM FLAG
-    #   $10 = Read sequence
-    #
-    # SAM FLAG bit 0x1 indicates that a read originates
-    # from a paired sequencing template.
-    #
-    # The FLAG is an integer. Its least significant bit
-    # can be checked using flag % 2.
-    #
-    # When AWK stops after MAX_READS, samtools may receive
-    # SIGPIPE (exit status 141). This is expected when
-    # analyzing only part of a BAM file.
+    # Exclude unmapped, secondary and supplementary alignments.
+    # Read lengths are based on SAM SEQ, not CIGAR reference span.
+    # A full-file scan may take some time for large BAM files.
 
     set +e
 
@@ -147,147 +109,147 @@ check_bam() {
 
         $10 != "*" {
 
-            # -----------------------------------------------
-            # Read length
-            # -----------------------------------------------
-
             len = length($10)
             lengths[len]++
+
             total++
+            sum_length += len
+
             if (total == 1 || len < min_len)
                 min_len = len
+
             if (total == 1 || len > max_len)
                 max_len = len
 
-
-            # -----------------------------------------------
-            # Sequencing layout from SAM flags
-            # -----------------------------------------------
-
+            # SAM FLAG bit 0x1 indicates a paired template.
             flag = $2 + 0
-            # FLAG 0x1: paired template
+
             if (flag % 2 == 1) {
                 paired++
-                # FLAG 0x40: first segment in template
+
                 if (int(flag / 64) % 2 == 1)
                     read1++
-                # FLAG 0x80: last segment in template
+
                 if (int(flag / 128) % 2 == 1)
                     read2++
             } else {
                 unpaired++
             }
-            # Stop after N alignments when requested.
+
             if (limit > 0 && total >= limit)
                 exit
         }
+
         END {
             if (total == 0) {
                 print "ERROR: No usable alignments found." \
-                      > "/dev/stderr"
+                    > "/dev/stderr"
                 exit 1
             }
-
-
-            # -----------------------------------------------
-            # Report read length distribution
-            # -----------------------------------------------
 
             print ""
             print "Read length distribution:"
 
             for (len = min_len; len <= max_len; len++) {
                 if (len in lengths) {
-                    printf "  %d nt: %d reads (%.1f%%)\n",
+                    printf "  %d nt: %d (%.2f%%)\n",
                         len,
                         lengths[len],
                         100 * lengths[len] / total
                 }
             }
 
-
-            # -----------------------------------------------
-            # Report paired-end flags
-            # -----------------------------------------------
+            print ""
+            print "Read length summary:"
+            printf "  Minimum: %d nt\n", min_len
+            printf "  Maximum: %d nt\n", max_len
+            printf "  Mean: %.2f nt\n", sum_length / total
+            printf "  Reads with 100 nt: %d (%.2f%%)\n",
+                lengths[100],
+                100 * lengths[100] / total
 
             print ""
             print "Sequencing layout (SAM flags):"
-            printf "  Total alignments: %d\n", total
-            printf "  Flagged as paired: %d (%.1f%%)\n",
-                paired,
-                100 * paired / total
-            printf "  Flagged as unpaired: %d (%.1f%%)\n",
-                unpaired,
-                100 * unpaired / total
+            printf "  Total primary mapped alignments: %d\n", total
+            printf "  Paired: %d (%.2f%%)\n",
+                paired, 100 * paired / total
+            printf "  Unpaired: %d (%.2f%%)\n",
+                unpaired, 100 * unpaired / total
 
             if (paired > 0) {
-                printf "  First-in-pair flags: %d\n", read1
-                printf "  Last-in-pair flags: %d\n", read2
+                printf "  First-in-pair: %d\n", read1
+                printf "  Last-in-pair: %d\n", read2
             }
-
-
-            # -----------------------------------------------
-            # Interpret sequencing layout
-            # -----------------------------------------------
 
             print ""
             print "Interpretation:"
 
-            if (paired == 0) {
+            if (paired == 0)
                 print "  Consistent with SINGLE-END alignment."
-            } else if (unpaired == 0) {
+            else if (unpaired == 0)
                 print "  Consistent with PAIRED-END alignment."
-            } else {
+            else
                 print "  WARNING: Mixed paired/unpaired flags."
-                print "  Investigate before running rMATS."
-            }
+
+            if (length(lengths) == 1 && lengths[100] == total)
+                print "  All inspected reads have length 100 nt."
+            else
+                print "  WARNING: Read lengths are not uniformly 100 nt."
+
             print ""
         }
     '
 
-    # Capture exit codes from both commands in the pipeline.
     statuses=("${PIPESTATUS[@]}")
 
     set -e
 
-    # Verify AWK execution.
     if (( statuses[1] != 0 )); then
-        echo "ERROR: Failed to analyze $id." >&2
+        echo "ERROR: AWK analysis failed: $id" >&2
         return 1
     fi
 
-    # Allow SIGPIPE when processing a limited subset.
     if (( statuses[0] != 0 )); then
         if (( limit > 0 && statuses[0] == 141 )); then
-            : # Expected when AWK stops early.
+            : # Expected SIGPIPE after reading a limited subset.
         else
-            echo "ERROR: samtools failed for $id." >&2
+            echo "ERROR: SAMtools failed: $id" >&2
             return 1
         fi
     fi
 }
 
-
 # ------------------------------------------------------------
-# 6. Run selected analysis mode
+# 6. Run selected mode
 # ------------------------------------------------------------
 
 case "$MODE" in
+
     one_sample)
         check_bam "$SAMPLE_ID" "$MAX_READS"
         ;;
+
     six_samples)
         for id in "${SAMPLE_IDS[@]}"; do
             check_bam "$id" "$MAX_READS"
         done
         ;;
+
     full_file)
         check_bam "$SAMPLE_ID" 0
         ;;
+
+    all_samples_full)
+        for id in "${SAMPLE_IDS[@]}"; do
+            check_bam "$id" 0
+        done
+        ;;
+
     *)
-            echo "ERROR: Invalid MODE: $MODE" >&2
+        echo "ERROR: Invalid MODE: $MODE" >&2
         exit 1
         ;;
 esac
 
+echo
 echo "Read validation completed."
