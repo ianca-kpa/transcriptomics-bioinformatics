@@ -12,7 +12,7 @@ The analysis uses six course-prepared FASTQ samples: three from 1-month-old mice
 
 This is a regional teaching dataset supplied for the course exercise. It is separate from the six whole-genome SRA runs used in the main Module I analysis.
 
-This regional exercise is separate from the whole-genome analysis described in the [Module I README](../README_Module_I.md).
+This regional exercise is separate from the whole-genome analysis described in the [Module I README](../README.md).
 
 ## Workflow
 
@@ -52,8 +52,8 @@ Both tables list the sample names and age groups displayed in the notebook.
 ## Running the notebook
 
 1. Install the dependencies described in
-   [Environment and execution](../ENVIRONMENT.md).
-2. The notebook locates this project from its current working directory. Optionally set `TRANSCRIPTOMICS_DATA_DIR` to choose where analysis outputs are stored; by default they go under `results-proj1/`.
+   [Environment and execution](../../ENVIRONMENT.md).
+2. Open the notebook from this project folder or the repository root. Outputs go under `results-proj1/results/`; keep `results-proj1/` as a folder or point it to external storage with a symlink.
 3. Check the paths to the PsiCLASS and Rscript executables.
 4. Confirm the listed input files are present in `data_raw/`.
 5. Execute the notebook cells in order. Corrected single-end count outputs are written under `results/DESeq2_single_end/` so prior count results are not reused.

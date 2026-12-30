@@ -83,6 +83,8 @@ Edit `configs/paths.sh` to match local storage and software installation paths.
 
 This file is excluded from version control.
 
+The Python summary scripts read their paths from this same file, so there is no separate Python path configuration.
+
 The external data directory is configured using:
 
 ```bash
@@ -90,6 +92,7 @@ BASEDIR="/path/to/transcriptomics-data"
 ```
 
 The example configuration also includes paths for STAR, PsiCLASS, Cuffdiff2, annotations, BAM files, and differential expression results.
+`MNTJULIP_SOFTWARE_DIR` points to the local MntJULiP installation used by the filtering script.
 
 Additional paths may be required by individual Module II workflows.
 

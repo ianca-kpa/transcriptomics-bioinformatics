@@ -144,7 +144,7 @@ Additional quality-control procedures, including sequencing quality and stranded
 
 The validation is implemented in:
 
-[`17a_check_read_lengths.sh`](../scripts/17a_check_read_lengths.sh)
+[`17a_check_read_lengths.sh`](../../scripts/short_reads/alignment/17a_check_read_lengths.sh)
 
 The script supports multiple inspection modes:
 
@@ -165,7 +165,7 @@ Cuffdiff2 is introduced as a method for investigating differential transcript ex
 
 This approach evaluates changes in transcript abundance and complements event-level and intron-level analyses.
 
-The main practical Cuffdiff2 differential expression results are documented in the [Module I README](README_Module_I.md).
+The main practical Cuffdiff2 differential expression results are documented in the [Module I README](../Module_I/README.md).
 
 In Module II, isoform-level analysis provides the conceptual foundation for understanding how alternative transcript expression differs from local splicing-event detection.
 
@@ -267,10 +267,10 @@ They do not independently validate every aspect of the statistical model or the 
 
 | Script | Purpose |
 |---|---|
-| [`17_extract_gsn_alignments.sh`](../scripts/17_extract_gsn_alignments.sh) | Prepare selected genomic alignments |
-| [`17a_check_read_lengths.sh`](../scripts/17a_check_read_lengths.sh) | Inspect read lengths and sequencing layout |
-| [`18_run_rmats.sh`](../scripts/18_run_rmats.sh) | Execute rMATS |
-| [`19_summarize_rmats.sh`](../scripts/19_summarize_rmats.sh) | Summarize and filter rMATS results |
+| [`17_extract_gsn_alignments.sh`](../../scripts/short_reads/alignment/17_extract_gsn_alignments.sh) | Prepare selected genomic alignments |
+| [`17a_check_read_lengths.sh`](../../scripts/short_reads/alignment/17a_check_read_lengths.sh) | Inspect read lengths and sequencing layout |
+| [`18_run_rmats.sh`](../../scripts/short_reads/alternative_splicing/rmats/18_run_rmats.sh) | Execute rMATS |
+| [`19_summarize_rmats.sh`](../../scripts/short_reads/alternative_splicing/rmats/19_summarize_rmats.sh) | Summarize and filter rMATS results |
 
 ## 7. Intron-level Analysis — MntJULiP
 
@@ -362,12 +362,12 @@ The DSR group-level results reported above should not be interpreted as DSA stat
 
 | Script | Purpose |
 |---|---|
-| [`20_prepare_mntjulip_splice.sh`](../scripts/20_prepare_mntjulip_splice.sh) | Extract splice-junction information |
-| [`21_run_mntjulip.sh`](../scripts/21_run_mntjulip.sh) | Run pairwise differential splicing |
-| [`22_summarize_mntjulip.py`](../scripts/22_summarize_mntjulip.py) | Summarize analysis results |
-| [`23_mntjulip-filter.sh`](../scripts/23_mntjulip-filter.sh) | Filter differential splicing results |
-| [`24_run_mntjulip_with_covariates.sh`](../scripts/24_run_mntjulip_with_covariates.sh) | Run covariate-adjusted analysis |
-| [`25_run_multi-mntjulip.sh`](../scripts/25_run_multi-mntjulip.sh) | Run multi-condition analysis |
+| [`20_prepare_mntjulip_splice.sh`](../../scripts/short_reads/alternative_splicing/mntjulip/20_prepare_mntjulip_splice.sh) | Extract splice-junction information |
+| [`21_run_mntjulip.sh`](../../scripts/short_reads/alternative_splicing/mntjulip/21_run_mntjulip.sh) | Run pairwise differential splicing |
+| [`22_summarize_mntjulip.py`](../../scripts/short_reads/alternative_splicing/mntjulip/22_summarize_mntjulip.py) | Summarize analysis results |
+| [`23_mntjulip-filter.sh`](../../scripts/short_reads/alternative_splicing/mntjulip/23_mntjulip-filter.sh) | Filter differential splicing results |
+| [`24_run_mntjulip_with_covariates.sh`](../../scripts/short_reads/alternative_splicing/mntjulip/24_run_mntjulip_with_covariates.sh) | Run covariate-adjusted analysis |
+| [`25_run_multi-mntjulip.sh`](../../scripts/short_reads/alternative_splicing/mntjulip/25_run_multi-mntjulip.sh) | Run multi-condition analysis |
 
 ## 8. Intron Retention — IRFinder
 
@@ -388,10 +388,10 @@ Existing BAM alignments and the STAR index were preserved.
 
 | Script | Purpose | Status |
 |---|---|---|
-| [`26_build_irfinder_reference.sh`](../scripts/26_build_irfinder_reference.sh) | Build IRFinder reference | Blocked by memory limitations |
-| [`27_run_irfinder_quantification.sh`](../scripts/27_run_irfinder_quantification.sh) | Quantify intron retention | Pending |
-| [`28_irfinder_diff.R`](../scripts/28_irfinder_diff.R) | Differential intron-retention analysis | Prepared, not tested |
-| [`29_irfinder_visualization.R`](../scripts/29_irfinder_visualization.R) | Generate deltaIR and volcano plots | Prepared, not tested |
+| [`26_build_irfinder_reference.sh`](../../scripts/short_reads/alternative_splicing/irfinder/26_build_irfinder_reference.sh) | Build IRFinder reference | Blocked by memory limitations |
+| [`27_run_irfinder_quantification.sh`](../../scripts/short_reads/alternative_splicing/irfinder/27_run_irfinder_quantification.sh) | Quantify intron retention | Pending |
+| [`28_irfinder_diff.R`](../../scripts/short_reads/alternative_splicing/irfinder/28_irfinder_diff.R) | Differential intron-retention analysis | Prepared, not tested |
+| [`29_irfinder_visualization.R`](../../scripts/short_reads/alternative_splicing/irfinder/29_irfinder_visualization.R) | Generate deltaIR and volcano plots | Prepared, not tested |
 
 No IRFinder quantification or differential intron-retention results are reported in this repository.
 
@@ -565,12 +565,12 @@ Furthermore, because the MntJULiP DSR gene set was selected using nominal signif
 
 | Script | Function | Status |
 |---|---|---|
-| [`30_prepare_igv_sashimi.sh`](../scripts/30_prepare_igv_sashimi.sh) | Prepare region-specific BAMs and annotation | Executed |
-| [`31_jutils_convert.sh`](../scripts/31_jutils_convert.sh) | Convert rMATS and MntJULiP outputs | Executed |
-| [`32_jutils_heatmaps.sh`](../scripts/32_jutils_heatmaps.sh) | Generate statistically filtered heatmaps | Outputs generated |
-| [`33_jutils_unsupervised_heatmap.sh`](../scripts/33_jutils_unsupervised_heatmap.sh) | Generate variable-feature heatmaps | Outputs generated |
-| [`34_jutils_pca.sh`](../scripts/34_jutils_pca.sh) | Generate PCA plots | Outputs generated for all four datasets |
-| [`35_jutils_venn.sh`](../scripts/35_jutils_venn.sh) | Compare gene sets between tools | Outputs generated |
+| [`30_prepare_igv_sashimi.sh`](../../scripts/short_reads/visualization/30_prepare_igv_sashimi.sh) | Prepare region-specific BAMs and annotation | Executed |
+| [`31_jutils_convert.sh`](../../scripts/short_reads/visualization/31_jutils_convert.sh) | Convert rMATS and MntJULiP outputs | Executed |
+| [`32_jutils_heatmaps.sh`](../../scripts/short_reads/visualization/32_jutils_heatmaps.sh) | Generate statistically filtered heatmaps | Outputs generated |
+| [`33_jutils_unsupervised_heatmap.sh`](../../scripts/short_reads/visualization/33_jutils_unsupervised_heatmap.sh) | Generate variable-feature heatmaps | Outputs generated |
+| [`34_jutils_pca.sh`](../../scripts/short_reads/visualization/34_jutils_pca.sh) | Generate PCA plots | Outputs generated for all four datasets |
+| [`35_jutils_venn.sh`](../../scripts/short_reads/visualization/35_jutils_venn.sh) | Compare gene sets between tools | Outputs generated |
 
 The generated figures document execution of the visualization workflows, but they do not substitute for full methodological validation.
 
@@ -596,21 +596,21 @@ These modifications were intended to improve traceability and practical executio
 
 Shared accession lists and sample metadata are available in:
 
-[metadata/](metadata/)
+[metadata/](../metadata/)
 
 Analysis scripts are available in:
 
-[../scripts/](../scripts/)
+[../../scripts/](../../scripts/)
 
 Machine-specific paths are configured in `configs/paths.sh`, which is excluded from version control.
 
-A [configuration template](../configs/paths.example.sh) is provided for adapting the workflows to another computer.
+A [configuration template](../../configs/paths.example.sh) is provided for adapting the workflows to another computer.
 
 Raw sequencing data, reference genomes, STAR indexes, BAM files, and most generated outputs are stored outside Git.
 
 Selected figures and documentation are retained to illustrate the analyses.
 
-See [Environment and execution](ENVIRONMENT.md) for software dependencies and configuration details.
+See [Environment and execution](../ENVIRONMENT.md) for software dependencies and configuration details.
 
 ## 16. Limitations
 
@@ -657,4 +657,4 @@ This is an independent learning repository and is not an official Johns Hopkins 
 
 ---
 
-[Back to the main repository](../README.md)
+[Back to the main repository](../../README.md)

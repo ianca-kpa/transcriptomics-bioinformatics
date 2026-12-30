@@ -351,11 +351,11 @@ This module shares scripts, reference configurations, and sample metadata with t
 
 ### Metadata
 
-Shared metadata are located in [metadata/](metadata/).
+Shared metadata are located in [metadata/](../metadata/).
 
 The six-sample Module I accession list is:
 
-`metadata/selected_runs.txt`
+`../metadata/selected_runs.txt`
 
 Module II uses a separate accession list containing nine samples.
 
@@ -400,7 +400,7 @@ These distinctions avoid implying that every script can be executed sequentially
 
 A separate practical project was developed as part of the same training.
 
-The [Final Project notebook](Final_Project_Module_I/RNAseq_Module_I_Final_Project.ipynb) analyzes a course-prepared dataset covering approximately **3.4 Mb of mouse chromosome 7**.
+The [Final Project notebook](Final_Project/RNAseq_Module_I_Final_Project.ipynb) analyzes a course-prepared dataset covering approximately **3.4 Mb of mouse chromosome 7**.
 
 This dataset is distinct from the genome-wide SRA analyses described above.
 
@@ -431,7 +431,7 @@ These values come from saved notebook outputs and have not been regenerated usin
 
 They should not be presented as newly validated results or combined with genome-wide differential expression counts.
 
-See the [Final Project README](Final_Project_Module_I/README.md).
+See the [Final Project README](Final_Project/README.md).
 
 ## Tools and Technologies
 
@@ -500,4 +500,4 @@ This is an independent learning repository and is not an official Johns Hopkins 
 
 ---
 
-[Back to the main repository](../README.md)
+[Back to the main repository](../../README.md)
