@@ -4,35 +4,36 @@
 
 *Comparison: 4 months (4mo) vs 1 month (1mo)*
 
-This note compares the genome-wide unadjusted and sex-adjusted DESeq2 results,
-and the sex-adjusted results with Cuffdiff2. I keep these genome-wide
-comparisons separate from the regional Proj1 analysis described in the
-RNA-seq notebook. That regional workflow covers approximately 3.4 Mb of
-chromosome 7 and contains 142 loci; these loci are distinct from the 14,214
-gene IDs in the genome-wide analyses.
+This note compares three genome-wide result pairs: unadjusted versus
+sex-adjusted DESeq2 (Section 5), Cuffdiff2 versus sex-adjusted DESeq2
+(Section 6), and Cuffdiff2 versus unadjusted DESeq2 (Section 7). I keep
+these genome-wide comparisons separate from the regional Proj1 analysis
+described in the RNA-seq notebook. That regional workflow covers approximately
+3.4 Mb of chromosome 7 and contains 142 loci; these loci are distinct from
+the 14,214 gene IDs in the genome-wide analyses.
 
 ## Step-by-step workflow
 
-1. Identify which files are current unadjusted results, previously verified sex-adjusted results, and the not-yet-run destination for corrected script 13b.
+1. Identify the completed unadjusted and sex-adjusted result sets and read their provenance.
 2. Confirm the sample distribution, models, reference groups, contrast, input data, and significance criteria.
 3. Reproduce the unadjusted-versus-adjusted DESeq2 comparison by gene ID using the code in Section 5.
 4. Reproduce the Cuffdiff2-versus-sex-adjusted DESeq2 comparison by gene ID using the code in Section 6.
-5. Check shared and exclusive gene IDs and compare log2FC directions before interpreting the results.
-6. Discuss significance and effect-size differences cautiously, given the unbalanced design and small sample size.
-7. Treat rerunning corrected script 13b as optional; do not create its protected output directory in advance.
+5. Reproduce the Cuffdiff2-versus-unadjusted DESeq2 comparison by gene ID using the code in Section 7.
+6. Check shared and exclusive gene IDs and compare log2FC directions across
+   all three comparisons before interpreting the results.
+7. Discuss significance and effect-size differences cautiously, given the unbalanced design and small sample size.
+8. Interpret overlaps as descriptive comparisons, not evidence that the models are equivalent.
 
 ## 1. Purpose and analysis status
 
-Script 13 completed successfully. Its unadjusted results are available under
-`$BASEDIR/DESeq2_genomewide/unadjusted/`. The corrected
-`scripts/short_reads/differential_expression/13b_run_deseq2_with_sex.R` is prepared to write to
-`$BASEDIR/DESeq2_genomewide/sex_adjusted/`, but it has not been rerun. The
-previously verified sex-adjusted results remain under the legacy
-`$BASEDIR/results-proj1/DESeq2/Results/` path.
-
-The corrected script and the previous adjusted execution are distinct. I use
-the previous results for the exploratory comparisons below, and I do not
-present them as outputs of the corrected script.
+Script 13b completed on December 30, 2026 at `13:36:18 UTC`, producing the
+sex-adjusted outputs under `$BASEDIR/DESeq2_genomewide/sex_adjusted/`. Script
+13 then completed at `14:45:25 CET`, using the raw-count matrix exported by
+13b and writing the unadjusted outputs under
+`$BASEDIR/DESeq2_genomewide/unadjusted/`. These are completed current
+genome-wide executions, not the earlier results under the legacy
+`$BASEDIR/results-proj1/DESeq2/Results/` directory. I use the two current
+result tables for the comparisons below.
 
 ## 2. Experimental design and sex imbalance
 
@@ -51,7 +52,7 @@ imbalance limits how broadly I can interpret age and sex effects.
 The unadjusted DESeq2 analysis uses the existing raw-count matrix and the
 model `~ condition`. It does not recount BAMs.
 
-The corrected script 13b instead reads the six genome-wide coordinate-sorted
+The completed script 13b reads the six genome-wide coordinate-sorted
 STAR BAMs under `$BASEDIR/STAR/BAM/`, imports the genome-wide PsiCLASS
 annotation at
 `$BASEDIR/PsiCLASS/WithGeneNames/psiclass_vote.withStrand.gtf`, and uses the
@@ -97,45 +98,36 @@ such as `SRR3734796_Aligned.sortedByCoord.out.bam`.
 
 ## 4. Provenance and output locations
 
-| Analysis or input | Location and status |
-| --- | --- |
-| Raw-count matrix used by script 13 | `$BASEDIR/results-proj1/DESeq2/Results/raw_counts.1mo_4mo.A.psiclass.csv` |
-| Current unadjusted outputs | `$BASEDIR/DESeq2_genomewide/unadjusted/` — completed |
-| Previously verified sex-adjusted results | `$BASEDIR/results-proj1/DESeq2/Results/` |
-| Corrected script 13b destination | `$BASEDIR/DESeq2_genomewide/sex_adjusted/` — not rerun |
-| Cuffdiff2 gene results | `$BASEDIR/Cuffdiff/gene_exp.diff` |
+| Artifact | Configured path | Source, criteria and run status |
+| --- | --- | --- |
+| Unadjusted full results | `$BASEDIR/DESeq2_genomewide/unadjusted/Results/results_1mo_4mo.psiclass.csv` | Script 13; completed 2026-12-30 14:45:25 CET; significant when non-missing `padj <= 0.05` |
+| Sex-adjusted full results | `$BASEDIR/DESeq2_genomewide/sex_adjusted/Results/results_1mo_4mo.A.psiclass.csv` | Script 13b; completed 2026-12-30 13:36:18 UTC; significant when non-missing `padj <= 0.05` |
+| Shared raw counts | `$BASEDIR/DESeq2_genomewide/sex_adjusted/Results/raw_counts.1mo_4mo.A.psiclass.csv` | Generated by script 13b before model fitting; consumed by script 13 |
+| Unadjusted raw and normalized counts | `$BASEDIR/DESeq2_genomewide/unadjusted/Results/raw_counts.1mo_4mo.psiclass.csv` and `normalized_counts.1mo_4mo.psiclass.csv` | Exported by script 13 |
+| Sex-adjusted normalized counts | `$BASEDIR/DESeq2_genomewide/sex_adjusted/Results/normalized_counts.1mo_4mo.A.psiclass.csv` | Exported by script 13b |
+| Filtered result tables | `$BASEDIR/DESeq2_genomewide/unadjusted/Results/results_1mo_4mo.pval05.psiclass.csv` and `results_1mo_4mo.qval05.psiclass.csv`; matching `results_1mo_4mo.pval05.A.psiclass.csv` and `results_1mo_4mo.qval05.A.psiclass.csv` in the sex-adjusted `Results/` directory | Scripts 13 and 13b; respectively non-missing `pvalue <= 0.05` and non-missing `padj <= 0.05` |
+| Run summaries and provenance | `analysis_summary.txt`, `analysis_provenance.txt`, and `sessionInfo.txt` under both `$BASEDIR/DESeq2_genomewide/unadjusted/` and `$BASEDIR/DESeq2_genomewide/sex_adjusted/` | All six files are present. Both session files verify R 4.5.2 and DESeq2 1.50.2. |
+| Cuffdiff2 gene results | `$BASEDIR/Cuffdiff/gene_exp.diff` and `$BASEDIR/Cuffdiff/run.info` | Latest available existing Cuffdiff2 execution; version 2.2.1; gene significance requires `status == "OK" && significant == "yes"` |
 
-If I run the corrected script 13b in the future, its adjusted result table
-will be written to
-`$BASEDIR/DESeq2_genomewide/sex_adjusted/Results/results_1mo_4mo.A.psiclass.csv`.
-That file is not present yet; the previously verified adjusted table remains
-at the legacy path above.
+The adjusted `analysis_provenance.txt` records the script path and checksum,
+metadata and GTF checksums, count-matrix checksum, model, contrast, sample
+metadata, outputs and execution time. Its script checksum matches the
+current script 13b. The unadjusted provenance records its input matrix and
+metadata checksums, sample IDs, model, contrast and execution time, but no
+script checksum; script 13 is identified from the current workflow and its
+output definitions. The R and DESeq2 versions for both runs are independently
+shown in their `sessionInfo.txt` files.
 
-The future run will also export raw and normalized counts, the p-value and
-adjusted-p-value filtered tables, a PCA plot and table, and a volcano plot
-under `$BASEDIR/DESeq2_genomewide/sex_adjusted/`. These are expected outputs
-of a future execution, not files produced by the corrected script so far.
-After a successful run, script 13b will also write `analysis_provenance.txt`,
-`analysis_summary.txt`, and `sessionInfo.txt` in the output directory. The
-provenance will record the script and metadata paths and checksums, the GTF
-path and checksum, the generated raw-count matrix path and checksum, the
-model, contrast, sample metadata, execution summary, and output paths. It
-will not calculate checksums for the BAM files.
+I compared the two raw-count exports directly: all 14,214 gene IDs occur in
+the same order, all six sample identifiers occur in the same order, and
+every count value is identical. These are raw counts, not counts adjusted
+for sex. The sex covariate enters the statistical model only.
 
-The `.A` raw-count matrix and the raw-count export from the current
-unadjusted run have identical gene IDs, sample identifiers, sample order and
-count values. The previous adjusted result table and execution log report
-the same 14,214-gene universe and six samples. This supports comparing the
-two DESeq2 result tables using the shared raw counts.
-
-The previous adjusted execution has incomplete environment provenance. Its
-`.Rout` records the results and non-fatal warnings, but does not provide a
-complete `sessionInfo()` or establish the exact R and DESeq2 versions used.
-The new provenance files will describe a future successful execution; they
-do not establish the environment of the previous run. The current unadjusted
-run records R 4.5.2 and DESeq2 1.50.2; I cannot assume the previous adjusted
-run used the same versions. The available Cuffdiff2 `run.info` records
-version 2.2.1.
+The Cuffdiff2 files are external under `$BASEDIR`, and `run.info` records
+version 2.2.1 and the command but no execution date. I therefore treat them
+as the latest available existing Cuffdiff2 output set, not as a dated rerun
+from this documentation update. The result files are not tracked in the
+repository.
 
 ## 5. Unadjusted versus sex-adjusted DESeq2
 
@@ -153,7 +145,7 @@ the contrast `4mo` versus `1mo`. I define significance as `padj <= 0.05`.
 | Significant in both models | 85 |
 | Significant only in the unadjusted model | 164 |
 | Significant only in the sex-adjusted model | 39 |
-| Shared significant genes with concordant effect direction | 85 of 85 |
+| Shared significant genes with concordant `log2FoldChange` direction | 85 of 85 |
 
 I reproduce the comparison from the result tables by matching gene IDs, not
 by subtracting aggregate counts:
@@ -179,7 +171,7 @@ unadjusted_file <- file.path(
     "results_1mo_4mo.psiclass.csv"
 )
 adjusted_file <- file.path(
-    BASEDIR, "results-proj1", "DESeq2", "Results",
+    BASEDIR, "DESeq2_genomewide", "sex_adjusted", "Results",
     "results_1mo_4mo.A.psiclass.csv"
 )
 unadjusted <- read.csv(unadjusted_file, row.names = 1, check.names = FALSE)
@@ -248,7 +240,7 @@ direction as the DESeq2 `log2FoldChange`.
 | Significant in both methods | 76 |
 | Significant only in Cuffdiff2 | 185 |
 | Significant only in sex-adjusted DESeq2 | 48 |
-| Shared significant genes with concordant effect direction | 76 of 76 |
+| Shared significant genes with concordant `log2FoldChange` direction | 76 of 76 |
 
 This code reproduces the comparison from the gene-level result rows:
 
@@ -260,7 +252,7 @@ if (!nzchar(BASEDIR) || !dir.exists(BASEDIR)) {
 BASEDIR <- normalizePath(BASEDIR, winslash = "/", mustWork = TRUE)
 
 adjusted_file <- file.path(
-    BASEDIR, "results-proj1", "DESeq2", "Results",
+    BASEDIR, "DESeq2_genomewide", "sex_adjusted", "Results",
     "results_1mo_4mo.A.psiclass.csv"
 )
 adjusted <- read.csv(adjusted_file, row.names = 1, check.names = FALSE)
@@ -320,7 +312,125 @@ procedures, so their p-values and significance totals are not interchangeable.
 The overlap and direction agreement are descriptive comparisons, not proof
 of biological validity.
 
-## 7. Interpretation and limitations
+## 7. Cuffdiff2 versus unadjusted DESeq2
+
+I also compare the Cuffdiff2 gene table with the current unadjusted DESeq2
+table. Cuffdiff2 significance requires `status == "OK"` and
+`significant == "yes"`; DESeq2 significance requires a non-missing
+`padj <= 0.05`. I match the 14,214 unique `gene_id` values, not gene symbols
+or aggregate counts. Both contrasts are oriented 4mo versus 1mo.
+
+| Result | Cuffdiff2 | Unadjusted DESeq2 |
+| --- | ---: | ---: |
+| Significant genes | 261 | 249 |
+
+| Gene-set comparison | Count |
+| --- | ---: |
+| Significant in both methods | 181 |
+| Significant only in Cuffdiff2 | 80 |
+| Significant only in unadjusted DESeq2 | 68 |
+| Shared significant genes with concordant log2 fold-change direction | 181 of 181 |
+
+This code validates the complete identifier universe and the missing values
+used by the significance and direction comparisons:
+
+```r
+BASEDIR <- Sys.getenv("BASEDIR")
+if (!nzchar(BASEDIR) || !dir.exists(BASEDIR)) {
+    stop("Set BASEDIR to an existing data directory before running this example.")
+}
+BASEDIR <- normalizePath(BASEDIR, winslash = "/", mustWork = TRUE)
+
+cuff_file <- file.path(BASEDIR, "Cuffdiff", "gene_exp.diff")
+unadjusted_file <- file.path(
+    BASEDIR, "DESeq2_genomewide", "unadjusted", "Results",
+    "results_1mo_4mo.psiclass.csv"
+)
+cuff <- read.delim(
+    cuff_file,
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+)
+unadjusted <- read.csv(
+    unadjusted_file,
+    row.names = 1,
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+)
+
+required_cuff <- c("gene_id", "status", "significant", "log2(fold_change)")
+required_deseq <- c("log2FoldChange", "padj")
+if (!all(required_cuff %in% names(cuff))) {
+    stop("Cuffdiff2 table is missing required gene-result columns")
+}
+if (!all(required_deseq %in% names(unadjusted))) {
+    stop("DESeq2 table is missing required result columns")
+}
+
+cuff_ids <- as.character(cuff$gene_id)
+unadjusted_ids <- rownames(unadjusted)
+valid_ids <- function(ids) {
+    !anyNA(ids) && all(nzchar(trimws(ids))) && !anyDuplicated(ids)
+}
+if (!valid_ids(cuff_ids) || !valid_ids(unadjusted_ids)) {
+    stop("Gene IDs must be present, non-empty and unique in both tables")
+}
+if (length(cuff_ids) != 14214L || length(unadjusted_ids) != 14214L ||
+    !setequal(cuff_ids, unadjusted_ids)) {
+    stop("The result tables do not have the same 14,214-gene ID universe")
+}
+if (anyNA(cuff$status) || anyNA(cuff$significant)) {
+    stop("Cuffdiff2 status/significance fields contain missing values")
+}
+
+cuff_sig_rows <- cuff$status == "OK" & cuff$significant == "yes"
+unadjusted_sig_rows <- !is.na(unadjusted$padj) & unadjusted$padj <= 0.05
+if (anyNA(unadjusted_sig_rows)) {
+    stop("DESeq2 significance selection contains unresolved missing values")
+}
+if (anyNA(cuff$`log2(fold_change)`[cuff_sig_rows]) ||
+    anyNA(unadjusted$log2FoldChange[unadjusted_sig_rows])) {
+    stop("A significant gene has a missing log2 fold-change")
+}
+
+cuff_sig_ids <- cuff_ids[cuff_sig_rows]
+unadjusted_sig_ids <- unadjusted_ids[unadjusted_sig_rows]
+shared_ids <- intersect(cuff_sig_ids, unadjusted_sig_ids)
+cuff_only_ids <- setdiff(cuff_sig_ids, unadjusted_sig_ids)
+unadjusted_only_ids <- setdiff(unadjusted_sig_ids, cuff_sig_ids)
+
+cuff_lfc <- setNames(cuff$`log2(fold_change)`, cuff_ids)
+unadjusted_lfc <- setNames(unadjusted$log2FoldChange, unadjusted_ids)
+direction_agrees <- sign(cuff_lfc[shared_ids]) ==
+    sign(unadjusted_lfc[shared_ids])
+if (anyNA(direction_agrees)) {
+    stop("Could not compare the direction for every shared significant gene")
+}
+
+cat("Cuffdiff2 significant:", length(cuff_sig_ids), "\n")
+cat("Unadjusted DESeq2 significant:", length(unadjusted_sig_ids), "\n")
+cat("Shared:", length(shared_ids), "\n")
+cat("Cuffdiff2 only:", length(cuff_only_ids), "\n")
+cat("Unadjusted DESeq2 only:", length(unadjusted_only_ids), "\n")
+cat("Concordant directions:", sum(direction_agrees), "/", length(shared_ids), "\n")
+
+stopifnot(
+    length(cuff_sig_ids) == 261L,
+    length(unadjusted_sig_ids) == 249L,
+    length(shared_ids) == 181L,
+    length(cuff_only_ids) == 80L,
+    length(unadjusted_only_ids) == 68L,
+    sum(direction_agrees) == 181L
+)
+```
+
+The three comparisons use the same validated 14,214-gene identifier
+universe. All shared significant genes have concordant directions in these
+result tables. Similarity of significant-gene sets does not establish
+equivalence between statistical models: Cuffdiff2 and DESeq2 use different
+statistical procedures, and the two DESeq2 models differ by their covariates.
+
+## 8. Interpretation and limitations
 
 I distinguish changes in estimated effect size from changes in statistical
 significance. Adding a covariate can change model estimates and their
@@ -334,27 +444,28 @@ design cannot establish how the age contrast behaves in males at 1mo.
 Together with the small sample size, this limits interpretation of both
 models. I do not treat these comparisons as causal evidence.
 
-## 8. Reproducibility and next steps
+## 9. Reproducibility and next steps
 
-The previous sex-adjusted result table and its `.Rout` support the reported
-comparison, but the historical execution environment is not fully recorded.
-A future run of corrected script 13b could improve reproducibility; it is
-optional and is not required for the exploratory comparisons documented here.
+The current result tables and provenance files support the comparisons
+reported here. Both `sessionInfo.txt` files record R 4.5.2 and DESeq2 1.50.2.
+Script 13b provenance includes a checksum matching the current script; script
+13 provenance does not include a script checksum, so retain that limitation
+when reproducing the unadjusted run.
 
-For a future rerun, after confirming the `transcriptomics` Conda environment
-and required R packages, I would run the following from the repository root:
+The completed script 13b refuses to overwrite an existing output directory.
+For a future rerun, first preserve the current results and choose a deliberate
+new destination in the script/configuration; do not delete or overwrite the
+current output set merely to rerun the analysis. The command used from the
+repository root is:
 
 ```bash
 conda activate transcriptomics
 Rscript scripts/short_reads/differential_expression/13b_run_deseq2_with_sex.R
 ```
 
-The corrected script resolves `BASEDIR`, validates its inputs, and creates
-its output directory itself. I must not create
-`$BASEDIR/DESeq2_genomewide/sex_adjusted/` in advance, because the script
-refuses an existing destination. A successful run will save
-`analysis_provenance.txt`, `analysis_summary.txt`, and `sessionInfo.txt`
-alongside the results. I can capture the console log separately, keeping it
-out of the legacy Proj1 directories.
+The script resolves `BASEDIR`, validates its inputs and writes
+`analysis_provenance.txt`, `analysis_summary.txt` and `sessionInfo.txt`
+alongside the result files. The current run already produced these outputs
+under `$BASEDIR/DESeq2_genomewide/sex_adjusted/`.
 
 *Course exercise: Johns Hopkins University / Coursera. The comparisons and paths in this note describe my local genome-wide workflows.*

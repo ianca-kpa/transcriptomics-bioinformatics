@@ -7,16 +7,16 @@
 
 I continued with the same six RNA-seq samples used for STAR, PsiCLASS and Cuffdiff2. For this part of the course, I followed the DESeq2 exercise and changed the paths and a few settings to run it locally.
 
-**Workflow and result provenance:** I keep the regional Proj1 analysis separate from the current genome-wide analysis. Proj1 contains 142 loci and was performed through the RNA-seq notebook; the current unadjusted genome-wide run contains 14,214 genes and 249 genes with `padj <= 0.05`. These workflows have different gene universes, so I do not combine their results.
+**Workflow and result provenance:** I keep the regional Proj1 analysis separate from the current genome-wide analysis. Proj1 contains 142 loci and was performed through the RNA-seq notebook; it is not part of this 14,214-gene analysis. The unadjusted and sex-adjusted genome-wide runs both completed on December 30, 2026. Their result directories, provenance files and comparison are described below and in Note 04.
 
-Script 13 has completed successfully; its results are available under
-`$BASEDIR/DESeq2_genomewide/unadjusted/`. It reads a pre-existing genome-wide raw-count
-matrix and does not recount BAMs. Script 13b has been corrected to target
-`$BASEDIR/DESeq2_genomewide/sex_adjusted/`, but has not been rerun, so that corrected
-script has not produced results there. The previously verified sex-adjusted results
-remain under the legacy `$BASEDIR/results-proj1/DESeq2/Results/` path. Rerunning script
-13b is optional for improving reproducibility, not a prerequisite for the existing
-exploratory comparison.
+Script 13b completed at `2026-12-30 13:36:18 UTC` and generated the shared raw-count
+matrix and the sex-adjusted results under
+`$BASEDIR/DESeq2_genomewide/sex_adjusted/`. Script 13 then read that matrix (it did not
+recount BAMs) and completed at `2026-12-30 14:45:25 CET`, writing the unadjusted
+results under `$BASEDIR/DESeq2_genomewide/unadjusted/`. The adjusted provenance records
+the current script checksum; the unadjusted provenance records its inputs, model and
+execution time but does not record a script checksum. Both session files independently
+record R 4.5.2 and DESeq2 1.50.2.
 
 ## Step-by-step workflow for the current unadjusted analysis
 
@@ -58,7 +58,7 @@ $BASEDIR/STAR/BAM/SRR3734796_Aligned.sortedByCoord.out.bam
 The historical destination for that genome-wide sorting exercise is not confirmed. This is an illustrative syntax example only; do not run it with the current `SORTED_BAM_DIR`, which points to the regional `results-proj1/Sorted/` directory:
 
 ```bash
-/usr/bin/samtools sort -n -@ 2 -O BAM \
+samtools sort -n -@ 2 -O BAM \
     -o "${GENOMEWIDE_SORTED_DIR}/SRR3734796.so.bam" \
     "${STAR_BAM_DIR}/SRR3734796_Aligned.sortedByCoord.out.bam"
 ```
@@ -104,7 +104,7 @@ The gene annotation came from the genome-wide PsiCLASS step:
 $BASEDIR/PsiCLASS/WithGeneNames/psiclass_vote.withStrand.gtf
 ```
 
-The raw-count matrix used by the current unadjusted analysis was generated from the genome-wide BAMs during an earlier execution of the sex-adjusted workflow. Counting happened before DESeq2 fitted the sex-adjusted model: the R script constructed a transcript database, grouped exons by gene and counted alignments overlapping those features:
+The raw-count matrix used by the current unadjusted analysis was generated from the genome-wide BAMs by the completed December 30, 2026 execution of script 13b. Counting happened before DESeq2 fitted the sex-adjusted model: the R script constructed a transcript database, grouped exons by gene and counted alignments overlapping those features:
 
 ```r
 hse <- txdbmaker::makeTxDbFromGFF(ANNOT, format = "gtf")
@@ -131,13 +131,13 @@ What each argument does:
 - **`ignore.strand = TRUE`:** strand is not considered when assigning reads to genes. This is an analysis setting and should match the library preparation for a different dataset.
 - **`yieldSize = 100000`:** processes the BAM data in chunks.
 
-This workflow history does not mean that the matrix contains sex-adjusted values. `summarizeOverlaps()` produces raw counts; sex is a covariate in the subsequent statistical model, not a transformation of those counts. The current script 13 does not run this counting code. It reads the existing matrix at:
+This workflow history does not mean that the matrix contains sex-adjusted values. `summarizeOverlaps()` produces raw counts; sex is a covariate in the subsequent statistical model, not a transformation of those counts. The current script 13 does not run this counting code. It reads the shared matrix produced by script 13b at:
 
 ```text
-$BASEDIR/results-proj1/DESeq2/Results/raw_counts.1mo_4mo.A.psiclass.csv
+$BASEDIR/DESeq2_genomewide/sex_adjusted/Results/raw_counts.1mo_4mo.A.psiclass.csv
 ```
 
-Although this source file is stored under the legacy `results-proj1/DESeq2/` path, its 14,214 gene IDs match the genome-wide PsiCLASS annotation and the prior adjusted result table. Its values are raw integer counts exported before DESeq2 model fitting; they were not adjusted for sex. The new unadjusted run exported an identical count matrix to `$BASEDIR/DESeq2_genomewide/unadjusted/Results/raw_counts.1mo_4mo.psiclass.csv`.
+Its 14,214 gene IDs match the genome-wide PsiCLASS annotation and the adjusted result table. Its values are raw integer counts exported before DESeq2 model fitting; they were not adjusted for sex. Script 13 also exported raw counts to `$BASEDIR/DESeq2_genomewide/unadjusted/Results/raw_counts.1mo_4mo.psiclass.csv`. I compared both files directly: gene IDs, all six sample identifiers and their order, and every count value are identical.
 
 I had to call `makeTxDbFromGFF()` through **`txdbmaker`** in my installed Bioconductor version. The GTF file and the rest of the earlier counting approach stayed the same.
 
@@ -210,6 +210,20 @@ The script also exports normalized counts, a PCA plot and a volcano plot. The PC
 Script: `scripts/short_reads/differential_expression/13_run_deseq2.R`  
 Current output directory: `$BASEDIR/DESeq2_genomewide/unadjusted/`
 
+### Results and provenance
+
+The following are the current completed unadjusted outputs. They are stored outside Git under the configured `$BASEDIR`, not linked as repository files.
+
+| Artifact | Path under `$BASEDIR` | Source and interpretation |
+|---|---|---|
+| Complete results | `DESeq2_genomewide/unadjusted/Results/results_1mo_4mo.psiclass.csv` | Script 13; 14,214 unique gene IDs. The reported significant-gene total uses non-missing `padj <= 0.05`. |
+| Raw counts | `DESeq2_genomewide/unadjusted/Results/raw_counts.1mo_4mo.psiclass.csv` | Script 13 export; identical to the shared raw input from script 13b. Raw counts are not sex-adjusted. |
+| Normalized counts | `DESeq2_genomewide/unadjusted/Results/normalized_counts.1mo_4mo.psiclass.csv` | Script 13 export; normalized values, not the raw-count input used to fit the model. |
+| Filtered result tables | `DESeq2_genomewide/unadjusted/Results/results_1mo_4mo.pval05.psiclass.csv` and `results_1mo_4mo.qval05.psiclass.csv` | Script 13; respectively non-missing `pvalue <= 0.05` and non-missing `padj <= 0.05`. |
+| Summary and provenance | `DESeq2_genomewide/unadjusted/analysis_summary.txt`, `analysis_provenance.txt`, `sessionInfo.txt` | Summary agrees with the full table. Provenance records the matrix/metadata paths and checksums, model and execution time, but no script checksum. `sessionInfo.txt` records R 4.5.2 and DESeq2 1.50.2. |
+
+The execution date in `analysis_provenance.txt` is `2026-12-30 14:45:25 CET`. The full result table is the source for the p-value, adjusted p-value and direction counts; `analysis_summary.txt` records the total genes and p-value/FDR counts.
+
 ## 5. Adding annotated gene names
 
 The DESeq2 result tables use PsiCLASS gene IDs, which can be difficult to interpret biologically. The course provides `add_gn_name`, a Perl program that reads names from the annotation and adds them to a table; this step annotates results but does not rerun DESeq2.
@@ -227,7 +241,8 @@ When I read an annotated CSV with `check.names = FALSE`, the first two column he
 
 The current script 13 outputs are not gene-name annotated. `scripts/short_reads/differential_expression/15_add_gene_names.sh` reads and writes through `DESEQ2_RESULTS_DIR`, which is configured for the legacy Proj1 results directory. I do not treat that script as part of the current genome-wide workflow unless its paths are deliberately adapted.
 
-Course references: `docs/com.add_gn_name` and `docs/add_gn_name`.
+Course references: `documents/transcriptomics_M1_commands/com.add_gn_name` and
+`documents/transcriptomics_M1_commands/add_gn_name`.
 
 ## 6. Testing different expression filters
 
@@ -271,13 +286,13 @@ design = ~ sex + condition
 
 This model estimates a condition effect while including an **additive** sex term. It does not estimate a sex-by-condition interaction. Because there are no male samples at 1mo, this analysis cannot fully separate biological sex and age effects in a balanced way; results must be interpreted cautiously.
 
-I prepared a separate script rather than modifying the original results:
+I use a separate script rather than mixing the two model outputs:
 
 ```text
 scripts/short_reads/differential_expression/13b_run_deseq2_with_sex.R
 ```
 
-The instructor's supplied alternative metadata file is `pheno_1mo_4mo.A.csv`, with `sampleID`, `condition` and `sex` (F/F/F/F/M/M for the six samples). My local copy uses a descriptive filename instead:
+The instructor's supplied alternative metadata file is `pheno_1mo_4mo.A.csv`, with `sampleID`, `condition` and `sex` (F/F/F/F/M/M for the six samples). The completed script 13b run used my local copy:
 
 ```text
 $BASEDIR/results-proj1/DESeq2/pheno_1mo_4mo.w-sex.csv
@@ -289,13 +304,17 @@ For comparison with the course, the adjusted result files are intended to use th
 results_1mo_4mo.A.psiclass.csv
 ```
 
-An earlier sex-adjusted execution completed, and its verified `.A` result files remain
-under the legacy `$BASEDIR/results-proj1/DESeq2/Results/` path. The corrected
-`scripts/short_reads/differential_expression/13b_run_deseq2_with_sex.R` is prepared to write to
-`$BASEDIR/DESeq2_genomewide/sex_adjusted/`, but has not been rerun and has not produced
-results there. Rerunning it is optional for improving reproducibility; it is not a
-prerequisite for the existing exploratory comparison. Any new count matrix from that
-rerun should be checked against the matrix used by the current unadjusted analysis.
+`scripts/short_reads/differential_expression/13b_run_deseq2_with_sex.R` completed on
+December 30, 2026, writing its current results and count matrices to
+`$BASEDIR/DESeq2_genomewide/sex_adjusted/`. The full result table is
+`Results/results_1mo_4mo.A.psiclass.csv`; the raw and normalized matrices are
+`Results/raw_counts.1mo_4mo.A.psiclass.csv` and
+`Results/normalized_counts.1mo_4mo.A.psiclass.csv`. Its `analysis_summary.txt`,
+`analysis_provenance.txt` and `sessionInfo.txt` are present in that output directory.
+The provenance identifies the script, and its recorded MD5 matches the current
+script file. It records R 4.5.2 and DESeq2 1.50.2, also shown independently in
+`sessionInfo.txt`. The complete adjusted-result counts and significance criteria
+are compared with the unadjusted run in Note 04.
 
 ## 8. Course commands compared with the local workflow
 
@@ -355,43 +374,44 @@ repository/
 ├── configs/
 │   └── paths.example.sh
 ├── course_materials/Module_I/
-│   └── notes/
+│   └── Notes/
 └── scripts/
-    ├── 11_sort_bam_by_read_name.sh
-    ├── 12_check_sorted_bam.sh
-    ├── 13_run_deseq2.R
-    ├── 13b_run_deseq2_with_sex.R
-    ├── 14_summarize_deseq2.sh
-    ├── 15_add_gene_names.sh
-    └── 16_filter_deseq2.sh
+    └── short_reads/
+        ├── alignment/
+        ├── differential_expression/
+        └── transcript_assembly/
 
 $BASEDIR/
 ├── STAR/BAM/
 ├── PsiCLASS/WithGeneNames/
 ├── results-proj1/
-│   ├── Sorted/  # current regional Proj1 BAMs
-│   └── DESeq2/
-│       └── Results/  # legacy inputs and previously verified sex-adjusted results
+│   └── Sorted/  # current regional Proj1 BAMs
 └── DESeq2_genomewide/
     ├── unadjusted/  # completed script 13 outputs
-    │   └── Results/
-    └── sex_adjusted/  # planned destination; not created, corrected script not rerun
+    │   ├── Results/
+    │   ├── analysis_summary.txt
+    │   ├── analysis_provenance.txt
+    │   └── sessionInfo.txt
+    └── sex_adjusted/  # completed script 13b outputs
+        ├── Results/
+        ├── analysis_summary.txt
+        ├── analysis_provenance.txt
+        └── sessionInfo.txt
 ```
 
-Script 13 completed successfully, and its outputs are available under
-`$BASEDIR/DESeq2_genomewide/unadjusted/`. The corrected script 13b is prepared to write
-to `$BASEDIR/DESeq2_genomewide/sex_adjusted/`, but has not been rerun; this target
-therefore has no results from the corrected script. The previously verified
-sex-adjusted results remain under `$BASEDIR/results-proj1/DESeq2/Results/`. The
-raw-count matrix and metadata used by script 13 remain read-only inputs at their
-existing legacy paths.
+Both genome-wide workflows completed on December 30, 2026. The current unadjusted
+and sex-adjusted outputs are in their respective `DESeq2_genomewide` directories.
+The metadata remains a read-only input under
+`$BASEDIR/results-proj1/DESeq2/pheno_1mo_4mo.w-sex.csv`; the earlier raw-count
+matrix under `$BASEDIR/results-proj1/DESeq2/Results/` is historical and was not
+the matrix consumed by the current script 13 run.
 
 Large BAMs, count tables, and figures are stored under `$BASEDIR` rather than committed. The local `configs/paths.sh` is machine-specific and is not tracked; create it from `configs/paths.example.sh` and set `BASEDIR` for the machine used.
 
 ## Next steps
 
-- If improved reproducibility is needed, rerun the corrected `13b_run_deseq2_with_sex.R` and verify that its regenerated raw counts match the matrix used here.
-- Keep any comparison with the previous sex-adjusted output exploratory and compare gene IDs, not only the total number of significant genes.
+- The current runs share identical raw-count matrices; future reruns should preserve the recorded provenance and continue to compare by gene ID.
+- Keep comparisons exploratory and compare gene IDs and effect directions, not only aggregate significance totals.
 - Add gene names to the current outputs only after confirming the annotation and gene-ID mapping for this 14,214-gene universe.
 - Interpret any biological findings in light of the sex imbalance and small sample size.
 
