@@ -1,0 +1,5 @@
+param	value
+cmd_line	cuffdiff -o $BASEDIR/Cuffdiff -p 2 $BASEDIR/PsiCLASS/WithGeneNames/psiclass_vote.withStrand.gtf $BASEDIR/STAR/BAM/SRR3734796_Aligned.sortedByCoord.out.bam,$BASEDIR/STAR/BAM/SRR3734797_Aligned.sortedByCoord.out.bam,$BASEDIR/STAR/BAM/SRR3734798_Aligned.sortedByCoord.out.bam $BASEDIR/STAR/BAM/SRR3734820_Aligned.sortedByCoord.out.bam,$BASEDIR/STAR/BAM/SRR3734824_Aligned.sortedByCoord.out.bam,$BASEDIR/STAR/BAM/SRR3734825_Aligned.sortedByCoord.out.bam 
+version	2.2.1
+SVN_revision	Debian package
+boost_version	108300

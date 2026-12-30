@@ -1,0 +1,64 @@
+DESeq2 sex-adjusted analysis provenance
+Execution time (UTC): 2026-12-30 13:36:18 UTC
+R version: R version 4.5.2 (2025-10-31)
+DESeq2 version: 1.50.2
+Script: $REPOSITORY_ROOT/scripts/short_reads/differential_expression/13b_run_deseq2_with_sex.R
+Script MD5: bdbceb667dd87b9f0e18d3b69e6bf5d4
+Metadata: $BASEDIR/results-proj1/DESeq2/pheno_1mo_4mo.w-sex.csv
+Metadata MD5: f5647d3022fbe49decdcb3d61bf5a6b7
+GTF: $BASEDIR/PsiCLASS/WithGeneNames/psiclass_vote.withStrand.gtf
+GTF MD5: 8b34745da2d02de918eee74bfff332b9
+Raw-count matrix: $BASEDIR/DESeq2_genomewide/sex_adjusted/Results/raw_counts.1mo_4mo.A.psiclass.csv
+Raw-count matrix MD5: 05ec486aca8145cfc055d2ad63ee6717
+Design: ~sex + condition
+Contrast: condition 4mo vs 1mo
+Counting: mode=Union; singleEnd=TRUE; ignore.strand=TRUE; fragments=FALSE
+Design limitation: no male samples at 1mo; age and sex effects have limited separation
+Raw counts are not sex-adjusted; adjustment enters through the DESeq2 design formula
+Samples (in BAM order):
+                                                                         sampleID
+SRR3734796_Aligned.sortedByCoord.out.bam SRR3734796_Aligned.sortedByCoord.out.bam
+SRR3734797_Aligned.sortedByCoord.out.bam SRR3734797_Aligned.sortedByCoord.out.bam
+SRR3734798_Aligned.sortedByCoord.out.bam SRR3734798_Aligned.sortedByCoord.out.bam
+SRR3734820_Aligned.sortedByCoord.out.bam SRR3734820_Aligned.sortedByCoord.out.bam
+SRR3734824_Aligned.sortedByCoord.out.bam SRR3734824_Aligned.sortedByCoord.out.bam
+SRR3734825_Aligned.sortedByCoord.out.bam SRR3734825_Aligned.sortedByCoord.out.bam
+                                         condition sex
+SRR3734796_Aligned.sortedByCoord.out.bam       1mo   F
+SRR3734797_Aligned.sortedByCoord.out.bam       1mo   F
+SRR3734798_Aligned.sortedByCoord.out.bam       1mo   F
+SRR3734820_Aligned.sortedByCoord.out.bam       4mo   F
+SRR3734824_Aligned.sortedByCoord.out.bam       4mo   M
+SRR3734825_Aligned.sortedByCoord.out.bam       4mo   M
+BAM inputs:
+  $BASEDIR/STAR/BAM/SRR3734796_Aligned.sortedByCoord.out.bam
+  $BASEDIR/STAR/BAM/SRR3734797_Aligned.sortedByCoord.out.bam
+  $BASEDIR/STAR/BAM/SRR3734798_Aligned.sortedByCoord.out.bam
+  $BASEDIR/STAR/BAM/SRR3734820_Aligned.sortedByCoord.out.bam
+  $BASEDIR/STAR/BAM/SRR3734824_Aligned.sortedByCoord.out.bam
+  $BASEDIR/STAR/BAM/SRR3734825_Aligned.sortedByCoord.out.bam
+Execution summary:
+DESeq2 analysis adjusted for sex completed.
+Total genes: 14214
+Genes with p-value <= 0.05: 1082
+Genes with padj <= 0.05: 124
+Higher expression at 4mo: 22
+Higher expression at 1mo: 102
+Model: ~ sex + condition (sex reference: F; condition reference: 1mo)
+Contrast: condition 4mo vs 1mo
+Caution: sex and age are imbalanced (1mo: 3F/0M; 4mo: 1F/2M)
+Shared raw counts: unadjusted script 13 should use this raw-count matrix
+Results saved to: $BASEDIR/DESeq2_genomewide/sex_adjusted/Results
+Output paths:
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/Results
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/Results/raw_counts.1mo_4mo.A.psiclass.csv
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/Results/normalized_counts.1mo_4mo.A.psiclass.csv
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/Results/results_1mo_4mo.A.psiclass.csv
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/Results/results_1mo_4mo.pval05.A.psiclass.csv
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/Results/results_1mo_4mo.qval05.A.psiclass.csv
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/PCA_1mo_4mo_byCondition.A.png
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/1mo_4mo_pca_table.A.psiclass.csv
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/volcano_1mo_4mo.A.psiclass.png
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/sessionInfo.txt
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/analysis_summary.txt
+  $BASEDIR/DESeq2_genomewide/sex_adjusted/analysis_provenance.txt

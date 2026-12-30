@@ -18,6 +18,8 @@ the current script checksum; the unadjusted provenance records its inputs, model
 execution time but does not record a script checksum. Both session files independently
 record R 4.5.2 and DESeq2 1.50.2.
 
+Selected published files include the [complete results](../results/deseq2_unadjusted/results_1mo_4mo.psiclass.csv), [p-value-filtered results](../results/deseq2_unadjusted/results_1mo_4mo.pval05.psiclass.csv), [FDR-filtered results](../results/deseq2_unadjusted/results_1mo_4mo.qval05.psiclass.csv), [PCA plot](../results/deseq2_unadjusted/PCA_1mo_4mo_byCondition.png), [volcano plot](../results/deseq2_unadjusted/volcano_1mo_4mo.psiclass.png), [analysis summary](../results/deseq2_unadjusted/analysis_summary.txt), [session information](../results/deseq2_unadjusted/sessionInfo.txt), and sanitized [analysis provenance](../results/deseq2_unadjusted/analysis_provenance.txt). See the [results README](../results/README.md) for details.
+
 ## Step-by-step workflow for the current unadjusted analysis
 
 1. Validate the existing raw-count matrix and metadata: 14,214 unique gene IDs, six expected samples, integer raw counts, and matching sample order.

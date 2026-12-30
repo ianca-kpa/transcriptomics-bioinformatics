@@ -1,0 +1,7 @@
+DESeq2 analysis completed.
+Total genes: 14214
+Genes with p-value <= 0.05: 1313
+Genes with padj <= 0.05: 249
+Model: ~ condition (reference: 1mo; contrast: 4mo vs 1mo)
+Caution: age and biological sex are imbalanced; compare with sex-adjusted analysis
+Results saved to: $BASEDIR/DESeq2_genomewide/unadjusted/Results

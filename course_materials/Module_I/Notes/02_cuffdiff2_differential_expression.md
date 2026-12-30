@@ -145,6 +145,8 @@ The latest available Cuffdiff2 output set is in the configured `$CUFFDIFF_DIR` (
 | `isoform_exp.diff` | 20,989 isoform records; same significance criterion | Generated in the same Cuffdiff2 execution; 207 significant isoforms represent 205 distinct genes |
 | `run.info` | Records the Cuffdiff2 command and version | Does not record an execution date or script checksum |
 
+Selected copies are published as [gene_exp.diff](../results/cuffdiff2/gene_exp.diff), [isoform_exp.diff](../results/cuffdiff2/isoform_exp.diff), and sanitized [run.info](../results/cuffdiff2/run.info). See the [results README](../results/README.md) for the complete file list and sanitization details.
+
 `run.info` and the result tables establish that a completed result set is available, but they do not establish its exact execution date. I therefore describe it as the latest available existing execution, not as a newly dated rerun. The checked-in generating script is `scripts/short_reads/differential_expression/09_run_cuffdiff.sh`.
 
 The current `splicing.diff` and `promoters.diff` files contain only their header rows. Header-only files are not evidence that no differential splicing exists, so I do not draw that conclusion from them.

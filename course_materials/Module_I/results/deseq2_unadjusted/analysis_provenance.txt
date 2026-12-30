@@ -1,0 +1,19 @@
+Input count matrix: $BASEDIR/DESeq2_genomewide/sex_adjusted/Results/raw_counts.1mo_4mo.A.psiclass.csv
+Input count matrix MD5: 05ec486aca8145cfc055d2ad63ee6717
+Metadata: $BASEDIR/results-proj1/DESeq2/pheno_1mo_4mo.w-sex.csv
+Metadata MD5: f5647d3022fbe49decdcb3d61bf5a6b7
+Number of genes: 14214
+Number of samples: 6
+Samples (matrix identifier | metadata identifier | SRA accession | condition | sex):
+SRR3734796_Aligned.sortedByCoord.out.bam | SRR3734796_Aligned.sortedByCoord.out.bam | SRR3734796 | 1mo | F
+SRR3734797_Aligned.sortedByCoord.out.bam | SRR3734797_Aligned.sortedByCoord.out.bam | SRR3734797 | 1mo | F
+SRR3734798_Aligned.sortedByCoord.out.bam | SRR3734798_Aligned.sortedByCoord.out.bam | SRR3734798 | 1mo | F
+SRR3734820_Aligned.sortedByCoord.out.bam | SRR3734820_Aligned.sortedByCoord.out.bam | SRR3734820 | 4mo | F
+SRR3734824_Aligned.sortedByCoord.out.bam | SRR3734824_Aligned.sortedByCoord.out.bam | SRR3734824 | 4mo | M
+SRR3734825_Aligned.sortedByCoord.out.bam | SRR3734825_Aligned.sortedByCoord.out.bam | SRR3734825 | 4mo | M
+Raw counts source: script 13b genome-wide PsiCLASS counting
+Statistical model: ~ condition (sex not included)
+Interpretation caution: age and sex are imbalanced; unadjusted age effects may be confounded by sex
+Reference group: 1mo
+Statistical contrast: c("condition", "4mo", "1mo")
+Execution date: 2026-12-30 14:45:25 CET

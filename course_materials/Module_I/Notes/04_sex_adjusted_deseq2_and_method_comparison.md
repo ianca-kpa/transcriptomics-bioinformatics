@@ -118,6 +118,8 @@ script checksum; script 13 is identified from the current workflow and its
 output definitions. The R and DESeq2 versions for both runs are independently
 shown in their `sessionInfo.txt` files.
 
+The published full tables are [unadjusted](../results/deseq2_unadjusted/results_1mo_4mo.psiclass.csv) and [sex-adjusted](../results/deseq2_sex_adjusted/results_1mo_4mo.A.psiclass.csv); the corresponding [unadjusted FDR-filtered table](../results/deseq2_unadjusted/results_1mo_4mo.qval05.psiclass.csv) and [sex-adjusted FDR-filtered table](../results/deseq2_sex_adjusted/results_1mo_4mo.qval05.A.psiclass.csv) are also available. See the [results README](../results/README.md) for the other selected outputs and sanitization details.
+
 I compared the two raw-count exports directly: all 14,214 gene IDs occur in
 the same order, all six sample identifiers occur in the same order, and
 every count value is identical. These are raw counts, not counts adjusted

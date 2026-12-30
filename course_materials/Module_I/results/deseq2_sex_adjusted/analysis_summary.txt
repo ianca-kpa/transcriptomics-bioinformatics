@@ -1,0 +1,11 @@
+DESeq2 analysis adjusted for sex completed.
+Total genes: 14214
+Genes with p-value <= 0.05: 1082
+Genes with padj <= 0.05: 124
+Higher expression at 4mo: 22
+Higher expression at 1mo: 102
+Model: ~ sex + condition (sex reference: F; condition reference: 1mo)
+Contrast: condition 4mo vs 1mo
+Caution: sex and age are imbalanced (1mo: 3F/0M; 4mo: 1F/2M)
+Shared raw counts: unadjusted script 13 should use this raw-count matrix
+Results saved to: $BASEDIR/DESeq2_genomewide/sex_adjusted/Results
