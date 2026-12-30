@@ -238,9 +238,17 @@ colnames(se) <- basename(fls)
 stopifnot(identical(colnames(se), sampleInfo$sampleID))
 
 # Add validated metadata, aligned to BAM columns
+# Add validated metadata, aligned to BAM columns
 rownames(sampleInfo) <- basename(fls)
-colData(se) <- sampleInfo
-stopifnot(identical(colnames(se), rownames(colData(se))))
+
+SummarizedExperiment::colData(se) <- S4Vectors::DataFrame(sampleInfo)
+
+stopifnot(
+    identical(
+        colnames(se),
+        rownames(SummarizedExperiment::colData(se))
+    )
+)
 
 cat("Genes counted:", nrow(se), "\n")
 cat("Samples counted:", ncol(se), "\n")
