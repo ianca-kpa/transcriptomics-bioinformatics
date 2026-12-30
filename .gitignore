@@ -25,18 +25,18 @@
 *.fastq.gz
 *.sam
 *.bam
-*.bai
+# *.bai
 *.cram
 *.crai
 
 # Allow educational FASTQ datasets in the course project folder
-!/course_materials/Final_Project_Module_I/data_raw/*.fastq.gz
+!/course_materials/Module_I/Final_Project/data_raw/*.fastq.gz
 
 # Ignore generated results
-/course_materials/Final_Project_Module_I/results-proj1/
+/course_materials/Module_I/Final_Project/results-proj1/
+/course_materials/Module_II/Final_Project/results-proj2/
 
 # Local analysis results (directory or symbolic link)
-/course_materials/Final_Project_Module_I/results-proj1
 /course_materials/local_state/
 
 # Temporary validation script

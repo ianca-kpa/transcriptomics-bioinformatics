@@ -31,8 +31,8 @@ Beyond following the exercises, the project gave me opportunities to troubleshoo
 
 | Module | Topics | Status |
 |---|---|---|
-| [Module I](course_materials/README_Module_I.md) | RNA-seq processing, transcript assembly, and differential expression | Main analyses completed; corrected DESeq2 workflow pending rerun |
-| [Module II](course_materials/README_Module_II.md) | Alternative splicing, intron usage, and visualization | rMATS, MntJULiP, IGV, and Jutils analyses performed; IRFinder pending |
+| [Module I](course_materials/Module_I/README.md) | RNA-seq processing, transcript assembly, and differential expression | Main analyses completed; corrected DESeq2 workflow pending rerun |
+| [Module II](course_materials/Module_II/README.md) | Alternative splicing, intron usage, and visualization | rMATS, MntJULiP, IGV, and Jutils analyses performed; IRFinder pending |
 
 ## Dataset and Experimental Design
 
@@ -82,11 +82,11 @@ These results originate from previously executed analyses.
 
 The DESeq2 scripts have since been reorganized to improve count-matrix consistency, but the corrected workflow has not yet been rerun.
 
-For details on methods, results, and reproducibility limitations, see the [Module I README](course_materials/README_Module_I.md).
+For details on methods, results, and reproducibility limitations, see the [Module I README](course_materials/Module_I/README.md).
 
 ### Regional Final Project
 
-A separate [Jupyter notebook](course_materials/Final_Project_Module_I/RNAseq_Module_I_Final_Project.ipynb) documents a regional RNA-seq analysis covering approximately 3.4 Mb of mouse chromosome 7.
+A separate [Jupyter notebook](course_materials/Module_I/Final_Project/RNAseq_Module_I_Final_Project.ipynb) documents a regional RNA-seq analysis covering approximately 3.4 Mb of mouse chromosome 7.
 
 The notebook includes:
 
@@ -100,7 +100,7 @@ This regional teaching dataset is distinct from the genome-wide analyses.
 
 Its saved differential expression results have not been regenerated using the corrected single-end counting settings.
 
-See the [Final Project README](course_materials/Final_Project_Module_I/README.md).
+See the [Final Project README](course_materials/Module_I/Final_Project/README.md).
 
 ## Module II — Alternative Splicing
 
@@ -177,7 +177,7 @@ However, reference construction could not be completed because the local computa
 
 The IRFinder scripts are retained for documentation and future execution, but no IRFinder quantification or differential intron-retention results are reported.
 
-Further details are available in the [Module II README](course_materials/README_Module_II.md).
+Further details are available in the [Module II README](course_materials/Module_II/README.md).
 
 ## Selected Visualizations
 
@@ -185,23 +185,23 @@ The following figures illustrate some of the analyses performed during Module II
 
 ### Splice Junction Visualization — IGV
 
-![IGV sashimi plot of the Mbp gene](course_materials/igv_Mbp_sashimi.jpg)
+![IGV sashimi plot of the Mbp gene](course_materials/Module_II/figures/igv_Mbp_sashimi.jpg)
 
 *IGV sashimi plot of the Mbp region across six mouse hippocampus RNA-seq samples. It illustrates alignment coverage and splice-junction support but does not independently establish differential splicing.*
 
 ### Principal Component Analysis — MntJULiP DSR
 
-![MntJULiP DSR PCA](course_materials/mntjulip_DSR_PCA_PC1_PC2.png)
+![MntJULiP DSR PCA](course_materials/Module_II/figures/mntjulip_DSR_PCA_PC1_PC2.png)
 
 *Exploratory PCA of intron-usage profiles derived from MntJULiP DSR results. The experimental groups are unbalanced by biological sex, limiting interpretation of sample separation as an age-associated effect.*
 
 ### Cross-method Comparison — rMATS and MntJULiP
 
-![rMATS JCEC versus MntJULiP DSR](course_materials/rmats_JCEC_vs_mntjulip_DSR_venn.png)
+![rMATS JCEC versus MntJULiP DSR](course_materials/Module_II/figures/rmats_JCEC_vs_mntjulip_DSR_venn.png)
 
 *Gene-level overlap between rMATS JCEC and MntJULiP DSR using tool-specific statistical thresholds. Shared genes do not necessarily represent identical alternative splicing events.*
 
-More figures and methodological details are available in the [Module II documentation](course_materials/README_Module_II.md).
+More figures and methodological details are available in the [Module II documentation](course_materials/Module_II/README.md).
 
 ## Repository Structure
 
@@ -210,29 +210,34 @@ transcriptomics-bioinformatics/
 ├── configs/
 │   └── paths.example.sh
 ├── scripts/
-│   ├── 01_extract_sra_accessions.sh
-│   ├── ...
-│   ├── 18_run_rmats.sh
-│   ├── 19_summarize_rmats.sh
-│   ├── ...
-│   ├── 26_build_irfinder_reference.sh
-│   ├── 27_run_irfinder_quantification.sh
-│   ├── 28_irfinder_diff.R
-│   ├── 29_irfinder_visualization.R
-│   ├── 30_prepare_igv_sashimi.sh
-│   ├── 31_jutils_convert.sh
-│   ├── 32_jutils_heatmaps.sh
-│   ├── 33_jutils_unsupervised_heatmap.sh
-│   ├── 34_jutils_pca.sh
-│   └── 35_jutils_venn.sh
+│   ├── path_config.py
+│   ├── shared/
+│   │   ├── 01_extract_sra_accessions.sh
+│   │   ├── 02_download_sra.sh
+│   │   ├── 03_convert_sra_to_fastq.sh
+│   │   └── 06b_download_reference_annotation.sh
+│   └── short_reads/
+│       ├── alignment/
+│       ├── alternative_splicing/
+│       │   ├── irfinder/
+│       │   ├── mntjulip/
+│       │   └── rmats/
+│       ├── differential_expression/
+│       ├── transcript_assembly/
+│       └── visualization/
 ├── course_materials/
 │   ├── metadata/
-│   ├── count_matrices/
-│   ├── Final_Project_Module_I/
-│   ├── README_Module_I.md
-│   ├── README_Module_II.md
+│   ├── Module_I/
+│   │   ├── count_matrices/
+│   │   ├── Final_Project/
+│   │   ├── Notes/
+│   │   └── README.md
+│   ├── Module_II/
+│   │   ├── figures/
+│   │   ├── Final_Project/
+│   │   ├── Notes/
+│   │   └── README.md
 │   ├── ENVIRONMENT.md
-│   └── selected visualization figures
 ├── .gitignore
 └── README.md
 ```

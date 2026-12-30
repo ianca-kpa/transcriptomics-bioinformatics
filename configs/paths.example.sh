@@ -11,10 +11,13 @@ STAR_INDEX_DIR="${BASEDIR}/reference/star_index"
 
 # PsiCLASS outputs
 PSICLASS_DIR="${BASEDIR}/PsiCLASS"
-PSICLASS_M2_DIR="${BASEDIR}/PsiCLASS_Module_II"
 
 # Cuffdiff outputs
 CUFFDIFF_DIR="${BASEDIR}/Cuffdiff"
+
+# MntJULiP outputs and installation
+MNTJULIP_DIR="${BASEDIR}/MntJULiP"
+MNTJULIP_SOFTWARE_DIR="${HOME}/software/MntJULiP"
 
 # Reference genome and annotation files
 REFERENCE_FASTA="${BASEDIR}/reference/genome/GRCm39.primary_assembly.genome.fa"
